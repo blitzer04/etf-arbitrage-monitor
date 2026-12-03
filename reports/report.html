@@ -20,14 +20,14 @@ code { font-size: 8pt; }
 <h1>ETF Arbitrage &amp; Creation/Redemption Monitor</h1>
 <p class="sub">A daily monitor for 25 SPDR ETFs (U.S. equity, U.S. and international bond, international equity). It compares market price with official NAV and values the creation basket from issuer holdings. It models a cost-based arbitrage band and tests whether authorized participants (APs) create or redeem when the price leaves the band. Sample through 2026-12-01: 56,025 fund-sessions.</p>
 <div class="kpis">
- <div class="kpi"><b>186 of 198</b>basket-vs-NAV checks (13 U.S. equity funds, 18 daily holdings snapshots) within 30 bps after fixing a one-session holdings timing offset; same-session gaps on the first snapshots reached +1,035 bps. Refreshed ex-dividend residual median: 0.5 bps (37 intervals).</div>
- <div class="kpi"><b>+19 to +26 pp</b>more creations after out-of-band premiums in high-yield, EM local and international government bond funds than in-band sessions. U.S. large-cap equity: +3.5 pp; most breaches of its 3 bps band are close-vs-NAV noise.</div>
- <div class="kpi"><b>+15.3 pp, no pre-trend</b>U.S. bond creations jump one reported session after a premium onset and do not rise before it (636 onsets; post minus pre +4.4 pp, 95% CI 1.9 to 6.8). U.S. equity shows no response. Holds with fund and date fixed effects.</div>
+ <div class="kpi"><b>186/198</b>checks within 30 bps across 13 funds, 18 snapshots; first-snapshot same-session gaps reached +1,035 bps. Median absolute ex-div residual: 0.5 bps (37 intervals).</div>
+ <div class="kpi"><b>+19 to +26 pp</b>more net creations than in-band days after out-of-band premiums in high-yield, EM local and international bond funds; U.S. large-cap: +3.5 pp, with most 3 bps-band breaches close-vs-NAV noise.</div>
+ <div class="kpi"><b>+15.3 pp, no pre-trend</b>U.S. bonds: +4.4 pp [1.9, 6.8] across 636 onsets; k=1 is +15.3 pp. U.S. equity’s premium response is not significant (t=1.71).</div>
 </div>
 <div class="grid">
  <div><img src="figures/fig1_ap_response.png"><p class="cap">Left: share of out-of-band sessions followed by net creation (premium) or redemption (discount) within 5 sessions, minus the in-band rate. *Only 43 discount events. Right: creation rate around premium onsets, minus the in-band rate; k = 1 is the first session that can show a response (SSGA reports shares one session late). Monthly block bootstrap, 95% CI.</p></div>
  <div><img src="figures/fig2_jnk_2020.png"><p class="cap">JNK went to a deep discount in March 2020, and shares outstanding fell about 40% as APs redeemed. It then moved to a sustained premium, and creations rebuilt the fund.</p></div>
- <div><img src="figures/fig3_holdings_timing.png"><p class="cap">Basket value (shares held × D+1 close + cash) vs D+1 NAV. Gaps drift down as components go ex-dividend: NAV books the receivable, the holdings file does not list it. XLP was −50 bps on the first snapshot, then −6 to −14 bps; after a late-November ex-dividend date it returned to about −33 to −37 bps, with adjusted residuals at most 1.3 bps. The first −50 bps reading has no prior interval to adjust.</p></div>
+ <div><img src="figures/fig3_holdings_timing.png"><p class="cap">XLP was −50 bps on the first snapshot, then −6 to −14 bps; after the late-November ex-dividend it returned to −33 to −37 bps, with adjusted residuals at most 1.3 bps.</p></div>
  <div><img src="figures/fig4_split.png"><p class="cap">Yahoo back-adjusts closes for splits, but the issuer's NAV history does not. Without the correction, every pre-split session shows a fake −5,000 bps discount.</p></div>
 </div>
 <div class="cols">
