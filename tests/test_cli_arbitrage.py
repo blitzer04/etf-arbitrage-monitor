@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import pandas as pd
 import pytest
 
 from etf_monitor import cli
+from etf_monitor.holdings.store import HoldingsVintage
 
 
 def test_fetch_issuer_nav_requires_authorization(tmp_path: Path) -> None:
@@ -88,6 +91,90 @@ def test_gate9_live_commands_refuse_without_authorization(
         ]
     assert cli.main(arguments) == 2
     assert not any(tmp_path.iterdir())
+
+
+def test_intl_basket_history_records_identical_duplicate_drop(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    first_path = tmp_path / "holdings-first"
+    later_path = tmp_path / "holdings-later"
+    first = pd.DataFrame(
+        {
+            "ticker": pd.array(["FEZ"], dtype="string"),
+            "as_of": pd.to_datetime(["2026-11-23"]),
+            "position": pd.Series([1], dtype="int64"),
+            "quantity_exact": pd.array(["10"], dtype="string"),
+            "retrieved_at": pd.array(["2026-11-24T10:00:00Z"], dtype="string"),
+            "source": pd.array(["first"], dtype="string"),
+        }
+    )
+    later = first.copy()
+    later["retrieved_at"] = "2026-11-25T10:00:00Z"
+    later["source"] = "later"
+    vintages = {
+        first_path: HoldingsVintage(
+            first_path, {"started_at": "2026-11-24T10:00:00Z"}, first
+        ),
+        later_path: HoldingsVintage(
+            later_path, {"started_at": "2026-11-25T10:00:00Z"}, later
+        ),
+    }
+    monkeypatch.setattr(
+        cli, "load_holdings_vintage", lambda path, universe: vintages[path]
+    )
+    monkeypatch.setattr(cli, "load_foreign_exchange_config", lambda: object())
+    monkeypatch.setattr(cli, "load_foreign_symbol_overrides", lambda: object())
+    monkeypatch.setattr(
+        cli,
+        "load_foreign_symbol_vintage",
+        lambda path, exchanges, overrides: SimpleNamespace(frame=pd.DataFrame()),
+    )
+    monkeypatch.setattr(
+        cli,
+        "load_foreign_market_vintage",
+        lambda path, exchanges: SimpleNamespace(
+            prices=pd.DataFrame(),
+            fx=pd.DataFrame(),
+            splits=(),
+            statuses=(),
+            manifest={"started_at": "2026-11-25T18:00:00Z"},
+        ),
+    )
+    monkeypatch.setattr(
+        cli,
+        "load_nav_vintage",
+        lambda path, universe: SimpleNamespace(frame=pd.DataFrame()),
+    )
+    valued_snapshots: list[list[pd.DataFrame]] = []
+
+    def value_history(
+        holdings_snapshots: list[pd.DataFrame], *args: object, **kwargs: object
+    ) -> pd.DataFrame:
+        valued_snapshots.append(holdings_snapshots)
+        return pd.DataFrame({"status": ["ok"]})
+
+    monkeypatch.setattr(cli, "foreign_basket_history", value_history)
+    out = tmp_path / "intl-history"
+
+    cli._write_intl_basket_history(
+        [first_path, later_path],
+        tmp_path / "nav",
+        tmp_path / "mapping",
+        tmp_path / "market",
+        cli._universe("arbitrage"),
+        out,
+    )
+
+    summary = json.loads((out / "summary.json").read_text())
+    assert len(valued_snapshots[0]) == 1
+    assert summary["duplicate_as_of_dropped"] == [
+        {
+            "ticker": "FEZ",
+            "as_of": "2026-11-23",
+            "kept_vintage": "holdings-first",
+            "dropped_vintage": "holdings-later",
+        }
+    ]
 
 
 def test_arbitrage_band_writes_outputs(

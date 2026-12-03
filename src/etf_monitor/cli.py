@@ -22,6 +22,10 @@ from etf_monitor.arbitrage.flows import (
     creation_redemption_flow_proxy,
     premium_flow_lead_lag,
 )
+from etf_monitor.arbitrage.foreign_basket import foreign_basket_history
+from etf_monitor.arbitrage.holdings_deduplication import (
+    deduplicate_identical_as_of_frames,
+)
 from etf_monitor.arbitrage.identification import (
     BOOTSTRAP_DRAWS,
     BOOTSTRAP_SEED,
@@ -46,6 +50,12 @@ from etf_monitor.holdings.component_prices import (
     fetch_component_prices,
     load_component_vintage,
     write_component_vintage,
+)
+from etf_monitor.holdings.foreign_prices import load_foreign_market_vintage
+from etf_monitor.holdings.foreign_symbols import (
+    load_foreign_exchange_config,
+    load_foreign_symbol_overrides,
+    load_foreign_symbol_vintage,
 )
 from etf_monitor.holdings.store import load_holdings_vintage, write_holdings_vintage
 from etf_monitor.issuer_nav.acquire import NavBatchResult, fetch_nav_batch
@@ -161,6 +171,14 @@ def _build_parser() -> argparse.ArgumentParser:
     history.add_argument("--nav-vintage", required=True, type=Path)
     history.add_argument("--universe", choices=_UNIVERSES, default="core")
     history.add_argument("--out", required=True, type=Path)
+
+    intl_history = commands.add_parser("intl-basket-history")
+    intl_history.add_argument("--snapshot", action="append", required=True, type=Path)
+    intl_history.add_argument("--nav-vintage", required=True, type=Path)
+    intl_history.add_argument("--mapping-vintage", required=True, type=Path)
+    intl_history.add_argument("--market-vintage", required=True, type=Path)
+    intl_history.add_argument("--universe", choices=_UNIVERSES, default="arbitrage")
+    intl_history.add_argument("--out", required=True, type=Path)
 
     identification = commands.add_parser("ap-identification")
     identification.add_argument("--arbitrage-band", required=True, type=Path)
@@ -347,13 +365,22 @@ def _write_basket_value(
     prices = empty_component_frame()
     splits: tuple[SplitEvent, ...] = ()
     failed: tuple[str, ...] = ()
+    component_started_at: object | None = None
     if component_path is not None:
         components = load_component_vintage(component_path)
         prices, splits = components.frame, components.splits
         failed = components.failed_symbols
+        component_started_at = components.manifest.get("started_at")
     elif required_symbols(holdings):
         raise ValueError("--component-vintage is required for equity baskets.")
-    basket = basket_fair_value(holdings, prices, nav, splits)
+    basket = basket_fair_value(
+        holdings,
+        prices,
+        nav,
+        splits,
+        component_started_at=component_started_at,
+        require_component_capture=component_path is not None,
+    )
     out.mkdir(parents=True, exist_ok=False)
     basket.to_csv(out / "basket_value.csv", index=False)
     summary: dict[str, object] = {
@@ -389,6 +416,56 @@ def _write_basket_history(
     )
     out.mkdir(parents=True, exist_ok=False)
     history.to_csv(out / "basket_history.csv", index=False)
+    (out / "summary.json").write_text(
+        json.dumps(summary, indent=2, sort_keys=True, allow_nan=False)
+    )
+    return out
+
+
+def _write_intl_basket_history(
+    snapshot_paths: Sequence[Path],
+    nav_path: Path,
+    mapping_path: Path,
+    market_path: Path,
+    universe: Universe,
+    out: Path,
+) -> Path:
+    if out.exists():
+        raise ValueError(f"Output directory already exists: {out}.")
+    holdings_vintages = [
+        load_holdings_vintage(path, universe) for path in snapshot_paths
+    ]
+    kept, duplicate_as_of_dropped = deduplicate_identical_as_of_frames(
+        [vintage.frame for vintage in holdings_vintages],
+        [vintage.path for vintage in holdings_vintages],
+        [vintage.manifest.get("started_at") for vintage in holdings_vintages],
+    )
+    exchanges = load_foreign_exchange_config()
+    overrides = load_foreign_symbol_overrides()
+    mappings = load_foreign_symbol_vintage(mapping_path, exchanges, overrides).frame
+    market = load_foreign_market_vintage(market_path, exchanges)
+    history = foreign_basket_history(
+        [frame for _, frame in kept],
+        market.prices,
+        market.fx,
+        load_nav_vintage(nav_path, universe).frame,
+        mappings,
+        market.splits,
+        exchanges,
+        market_statuses=market.statuses,
+        market_started_at=market.manifest.get("started_at"),
+        require_market_capture=True,
+    )
+    out.mkdir(parents=True, exist_ok=False)
+    history.to_csv(out / "intl_basket_history.csv", index=False)
+    summary: dict[str, object] = {
+        "holdings_vintages": [str(path) for path in snapshot_paths],
+        "mapping_vintage": str(mapping_path),
+        "market_vintage": str(market_path),
+        "nav_vintage": str(nav_path),
+        "duplicate_as_of_dropped": duplicate_as_of_dropped,
+        "status_counts": history["status"].value_counts().to_dict(),
+    }
     (out / "summary.json").write_text(
         json.dumps(summary, indent=2, sort_keys=True, allow_nan=False)
     )
@@ -657,6 +734,18 @@ def main(argv: Sequence[str] | None = None) -> int:
                 _write_basket_history(
                     tuple((pair[0], pair[1]) for pair in args.snapshot),
                     args.nav_vintage,
+                    _universe(args.universe),
+                    args.out,
+                )
+            )
+            return 0
+        if args.command == "intl-basket-history":
+            print(
+                _write_intl_basket_history(
+                    args.snapshot,
+                    args.nav_vintage,
+                    args.mapping_vintage,
+                    args.market_vintage,
                     _universe(args.universe),
                     args.out,
                 )

@@ -23,10 +23,12 @@ import pandas as pd
 parser = argparse.ArgumentParser()
 parser.add_argument("out_dir", type=Path)
 parser.add_argument("--event-study-csv", required=True, type=Path)
+parser.add_argument("--basket-history-csv", required=True, type=Path)
 args = parser.parse_args()
 
 OUT = args.out_dir
 EVENT_STUDY_CSV = args.event_study_csv
+BASKET_HISTORY_CSV = args.basket_history_csv
 FIG = OUT / "figures"
 FIG.mkdir(parents=True, exist_ok=True)
 plt.rcParams.update(
@@ -34,16 +36,16 @@ plt.rcParams.update(
 )
 BLUE, RED, GREY = "#1f5fa8", "#c0392b", "#9aa0a6"
 
-# Fig 1: AP response uplift, frozen values from docs/decision-log.md (Gate 10 table).
+# Fig 1: 2026-12-01 refresh values from the Gate 10 decision-log table.
 uplift = [
-    ("U.S. high yield (JNK, SJNK)", 18.4, 13.1, 23.4, 16.7, 8.1, 25.3),
-    ("EM local bond (EBND)", 25.8, 19.2, 32.9, 24.3, 13.8, 33.3),
-    ("Intl gov. bond (BWX)", 20.1, 14.5, 25.6, 13.9, 6.3, 21.9),
-    ("U.S. inv. grade (SPAB, SPSB)*", 11.7, 6.1, 17.7, 45.8, 14.0, 58.6),
-    ("EM equity (SPEM)", 16.1, 11.3, 20.8, 5.3, 1.7, 8.7),
-    ("Dev. intl equity (4 funds)", 7.6, 4.6, 10.8, 8.9, 6.4, 11.4),
-    ("U.S. large-cap (SPY, DIA, XL*)", 3.7, 1.5, 6.0, 4.5, 2.3, 6.9),
-    ("U.S. small/mid (KRE, XOP, XBI)", 2.2, -1.7, 5.8, -3.0, -7.1, 1.2),
+    ("U.S. high yield (JNK, SJNK)", 18.6, 12.9, 23.4, 16.6, 7.6, 25.7),
+    ("EM local bond (EBND)", 25.7, 18.8, 32.6, 24.3, 14.7, 34.0),
+    ("Intl gov. bond (BWX)", 19.8, 15.1, 25.3, 14.0, 5.8, 22.1),
+    ("U.S. inv. grade (SPAB, SPSB)*", 11.8, 6.3, 17.7, 45.7, 12.7, 58.4),
+    ("EM equity (SPEM)", 16.2, 11.0, 21.0, 5.2, 1.7, 9.1),
+    ("Dev. intl equity (4 funds)", 7.5, 4.5, 10.6, 9.1, 6.9, 11.4),
+    ("U.S. large-cap (SPY, DIA, XL*)", 3.5, 1.4, 5.5, 4.5, 2.2, 6.8),
+    ("U.S. small/mid (KRE, XOP, XBI)", 2.5, -0.9, 6.7, -3.3, -7.8, 0.8),
 ]
 fig, (ax, event_ax) = plt.subplots(
     1, 2, figsize=(4.6, 3.1), gridspec_kw={"width_ratios": [1.2, 1]}
@@ -158,7 +160,7 @@ plt.close(fig)
 
 # Fig 3: next_session basket gaps over ten holdings snapshots, and the
 # ex-dividend receivable that explains their day-over-day changes.
-hist = pd.read_csv("data/basket_history/core-10snap/basket_history.csv")
+hist = pd.read_csv(BASKET_HISTORY_CSV)
 hist = hist[hist.status == "ok"].copy()
 hist["valuation_date"] = pd.to_datetime(hist["valuation_date"])
 dates = sorted(hist.valuation_date.unique())
@@ -189,7 +191,7 @@ ax.set_xticks(
 ax.set_xlim(-0.5, 10.6)
 ax.set_ylabel("Basket vs NAV (bps)", fontsize=7.5)
 ax.set_xlabel("Valuation session (D+1)", fontsize=7)
-ax.set_title("13 funds x 10 snapshots", loc="left", fontsize=8.5)
+ax.set_title("13 funds x 18 snapshots", loc="left", fontsize=8.5)
 step = hist.dropna(subset=["gap_change_bps", "ex_dividend_bps"])
 bx.scatter(step.ex_dividend_bps, step.gap_change_bps, s=7, color=BLUE, alpha=0.7)
 lim = float(step.ex_dividend_bps.max()) + 1.5
