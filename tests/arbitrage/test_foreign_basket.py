@@ -374,12 +374,12 @@ def test_foreign_basket_capture_guard_requires_post_close_vintage() -> None:
     )
     before_close = foreign_basket_history(
         *arguments,
-        market_started_at="2024-07-03T17:29:59Z",
+        market_started_at="2024-07-03T15:59:59Z",
         require_market_capture=True,
     )
     after_close = foreign_basket_history(
         *arguments,
-        market_started_at="2024-07-05T20:31:00Z",
+        market_started_at="2024-07-05T16:00:00Z",
         require_market_capture=True,
     )
     missing_started_at = foreign_basket_history(

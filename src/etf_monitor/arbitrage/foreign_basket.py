@@ -7,7 +7,7 @@ import math
 import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from decimal import Decimal, InvalidOperation
 from functools import cache
 from numbers import Integral, Real
@@ -33,7 +33,6 @@ from etf_monitor.holdings.foreign_symbols import (
 )
 from etf_monitor.xnys import (
     assert_calendar_pin,
-    capture_at_or_after_session_close,
     is_session,
     next_session,
     session_offset,
@@ -201,6 +200,31 @@ def _exchange_calendar(code: str) -> ExchangeCalendar:
         return get_calendar(code)
     except (KeyError, ValueError) as error:
         raise ForeignBasketError(f"Unsupported exchange calendar {code!r}.") from error
+
+
+def _capture_at_or_after_exchange_close(
+    captured_at: object | None, session: date, calendar_code: str
+) -> bool:
+    if not isinstance(captured_at, (str, datetime)):
+        return False
+    try:
+        captured = pd.Timestamp(captured_at)
+    except (TypeError, ValueError):
+        return False
+    if pd.isna(captured) or captured.tzinfo is None:
+        return False
+    calendar = _exchange_calendar(calendar_code)
+    label = pd.Timestamp(session).normalize()
+    if not calendar.is_session(label):
+        previous_sessions = calendar.sessions_in_range(
+            label - pd.Timedelta(days=20),
+            label - pd.Timedelta(days=1),
+        )
+        if previous_sessions.empty:
+            return False
+        label = pd.Timestamp(previous_sessions[-1])
+    close = pd.Timestamp(calendar.session_close(label)).tz_convert("UTC")
+    return captured.tz_convert("UTC") >= close + pd.Timedelta(minutes=30)
 
 
 def _is_currency_line(name: str, currency: str) -> bool:
@@ -859,7 +883,8 @@ def foreign_basket_history(
         market_statuses: Per-request quote validation results.
         market_started_at: Capture timestamp from the market vintage manifest.
         require_market_capture: Whether to reject valuations when capture
-            metadata is missing or less than 30 minutes after the XNYS close.
+            metadata is missing or less than 30 minutes after a component's
+            listing-exchange close.
 
     Returns:
         One row per fund, holdings snapshot, and alignment.
@@ -891,10 +916,7 @@ def foreign_basket_history(
                 else next_session(holdings_as_of)
             )
             valuation_date = valuation_timestamp.date()
-            capture_eligible = (
-                not require_market_capture
-                or capture_at_or_after_session_close(market_started_at, valuation_date)
-            )
+            capture_eligible = True
             total = Decimal(0)
             priced_line_value = Decimal(0)
             file_weight = Decimal(0)
@@ -966,6 +988,12 @@ def foreign_basket_history(
                     unpriced_lines.append(_unmapped_description(name, reason_value))
                     continue
                 symbol = str(mapping["yahoo_symbol"])
+                if require_market_capture and not _capture_at_or_after_exchange_close(
+                    market_started_at,
+                    valuation_date,
+                    str(mapping.get("calendar")),
+                ):
+                    capture_eligible = False
                 provider_status = status_rows.get((symbol, currency))
                 if provider_status is not None and provider_status.status != "success":
                     unpriced_weight += weight
