@@ -7,12 +7,13 @@ import math
 import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, time, timedelta
 from decimal import Decimal, InvalidOperation
 from functools import cache
 from numbers import Integral, Real
 from pathlib import Path
 from typing import cast
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
@@ -225,6 +226,25 @@ def _capture_at_or_after_exchange_close(
         label = pd.Timestamp(previous_sessions[-1])
     close = pd.Timestamp(calendar.session_close(label)).tz_convert("UTC")
     return captured.tz_convert("UTC") >= close + pd.Timedelta(minutes=30)
+
+
+def _capture_at_or_after_london_fx_bar_end(
+    captured_at: object | None, session: date
+) -> bool:
+    if not isinstance(captured_at, (str, datetime)):
+        return False
+    try:
+        captured = pd.Timestamp(captured_at)
+    except (TypeError, ValueError):
+        return False
+    if pd.isna(captured) or captured.tzinfo is None:
+        return False
+    bar_end = pd.Timestamp(
+        datetime.combine(
+            session, time(16, 0), tzinfo=ZoneInfo("Europe/London")
+        )
+    ).tz_convert("UTC")
+    return captured.tz_convert("UTC") >= bar_end + pd.Timedelta(minutes=30)
 
 
 def _is_currency_line(name: str, currency: str) -> bool:
@@ -884,7 +904,7 @@ def foreign_basket_history(
         market_started_at: Capture timestamp from the market vintage manifest.
         require_market_capture: Whether to reject valuations when capture
             metadata is missing or less than 30 minutes after a component's
-            listing-exchange close.
+            listing-exchange close or the London FX bar end.
 
     Returns:
         One row per fund, holdings snapshot, and alignment.
@@ -961,6 +981,14 @@ def foreign_basket_history(
                     unpriced_weight += weight
                     unpriced_lines.append(_unmapped_description(name, "missing_fx"))
                     continue
+                if (
+                    require_market_capture
+                    and currency != "USD"
+                    and not _capture_at_or_after_london_fx_bar_end(
+                        market_started_at, valuation_date
+                    )
+                ):
+                    capture_eligible = False
                 if kind in {"cash", "usd_money_market"}:
                     line_value = quantity * fx_rate
                     total += line_value

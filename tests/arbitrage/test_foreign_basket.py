@@ -423,6 +423,47 @@ def test_foreign_capture_guard_uses_listing_exchange_close_on_us_half_day() -> N
     assert pd.isna(next_session["basket_value_usd"])
 
 
+def test_foreign_capture_guard_waits_for_london_fx_bar_after_asian_close() -> None:
+    holdings = _holdings("2024-07-03", currency="JPY")
+    arguments = (
+        [holdings],
+        _prices(
+            "ABC.T",
+            "JPY",
+            "JPY",
+            1.0,
+            "Asia/Tokyo",
+            "XTKS",
+            ("2024-07-03", "2024-07-05"),
+        ),
+        _fx("JPY", ("2024-07-03", "2024-07-05"), 0.0067),
+        _nav("2024-07-03", "2024-07-05", 98.72, (100, 100)),
+        _mapping("JPY", "ABC", "JT"),
+        (),
+        load_foreign_exchange_config(),
+    )
+    before_fx_bar_end = foreign_basket_history(
+        *arguments,
+        market_started_at="2024-07-05T14:30:00Z",
+        require_market_capture=True,
+    )
+    at_fx_bar_cutoff = foreign_basket_history(
+        *arguments,
+        market_started_at="2024-07-05T15:30:00Z",
+        require_market_capture=True,
+    )
+    rejected = before_fx_bar_end.loc[
+        before_fx_bar_end["alignment"].eq("next_session")
+    ].iloc[0]
+    accepted = at_fx_bar_cutoff.loc[
+        at_fx_bar_cutoff["alignment"].eq("next_session")
+    ].iloc[0]
+
+    assert rejected["status"] == "components_captured_before_close"
+    assert pd.isna(rejected["basket_value_usd"])
+    assert accepted["status"] == "ok"
+
+
 @pytest.mark.parametrize(
     ("implied", "accepted"),
     [(75.0, True), (125.0, True), (74.99, False), (125.01, False)],
