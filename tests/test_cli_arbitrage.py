@@ -137,7 +137,10 @@ def test_intl_basket_history_records_identical_duplicate_drop(
             fx=pd.DataFrame(),
             splits=(),
             statuses=(),
-            manifest={"started_at": "2026-11-25T18:00:00Z"},
+            manifest={
+                "started_at": "2026-11-25T18:00:00Z",
+                "source_started_at": "2026-11-24T17:30:00Z",
+            },
         ),
     )
     monkeypatch.setattr(
@@ -146,11 +149,13 @@ def test_intl_basket_history_records_identical_duplicate_drop(
         lambda path, universe: SimpleNamespace(frame=pd.DataFrame()),
     )
     valued_snapshots: list[list[pd.DataFrame]] = []
+    market_capture_times: list[object] = []
 
     def value_history(
         holdings_snapshots: list[pd.DataFrame], *args: object, **kwargs: object
     ) -> pd.DataFrame:
         valued_snapshots.append(holdings_snapshots)
+        market_capture_times.append(kwargs["market_started_at"])
         return pd.DataFrame({"status": ["ok"]})
 
     monkeypatch.setattr(cli, "foreign_basket_history", value_history)
@@ -167,6 +172,7 @@ def test_intl_basket_history_records_identical_duplicate_drop(
 
     summary = json.loads((out / "summary.json").read_text())
     assert len(valued_snapshots[0]) == 1
+    assert market_capture_times == ["2026-11-24T17:30:00Z"]
     assert summary["duplicate_as_of_dropped"] == [
         {
             "ticker": "FEZ",

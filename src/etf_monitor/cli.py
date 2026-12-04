@@ -453,7 +453,9 @@ def _write_intl_basket_history(
         market.splits,
         exchanges,
         market_statuses=market.statuses,
-        market_started_at=market.manifest.get("started_at"),
+        market_started_at=market.manifest.get(
+            "source_started_at", market.manifest.get("started_at")
+        ),
         require_market_capture=True,
     )
     out.mkdir(parents=True, exist_ok=False)

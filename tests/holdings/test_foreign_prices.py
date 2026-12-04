@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from datetime import UTC, date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -9,7 +10,9 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 import pytest
 
+from etf_monitor.holdings import foreign_prices
 from etf_monitor.holdings.foreign_prices import (
+    ForeignMarketBatch,
     ForeignPriceError,
     fetch_foreign_market_data,
     load_foreign_market_vintage,
@@ -314,3 +317,32 @@ def test_market_vintage_round_trip_keeps_prices_fx_and_events(tmp_path: Path) ->
     pd.testing.assert_frame_equal(loaded.fx, batch.fx)
     assert loaded.splits == batch.splits
     assert loaded.splits[0].numerator == 2
+
+
+def test_foreign_market_vintage_records_source_started_at(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    started_at = datetime(2024, 7, 5, 14, 30, tzinfo=UTC)
+    exchanges = load_foreign_exchange_config()
+    batch = ForeignMarketBatch(
+        batch_id="source-capture",
+        started_at=started_at,
+        start=date(2024, 7, 5),
+        end_exclusive=date(2024, 7, 8),
+        exchange_config_sha256=exchanges.sha256,
+        statuses=(),
+        prices=pd.DataFrame(),
+        fx=pd.DataFrame(),
+        splits=(),
+        dividends=(),
+        raw_payloads={"raw/cached.json": b"cached chart payload"},
+        source_started_at=started_at.isoformat(),
+    )
+    monkeypatch.setattr(
+        foreign_prices, "load_foreign_market_vintage", lambda *_args: None
+    )
+
+    path = write_foreign_market_vintage(batch, tmp_path, exchanges)
+
+    manifest = json.loads((path / "manifest.json").read_text())
+    assert manifest["source_started_at"] == started_at.isoformat()

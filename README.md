@@ -13,7 +13,7 @@ from the data and accounting artifacts that look like them.
 | Sample | Jan 2018 to 2026-12-01, 56,025 fund-sessions |
 | Data | SSGA NAV, shares outstanding and daily holdings; Yahoo prices and dividends; SEC N-CEN/SAI creation fees |
 | Stack | Python 3.12, pandas, NumPy, PyArrow/Parquet, exchange-calendars, uv, Ruff, mypy, pytest |
-| Tests | 487 automated tests, CI on Ubuntu and Windows |
+| Tests | 488 automated tests, CI on Ubuntu and Windows |
 
 ## Key findings
 

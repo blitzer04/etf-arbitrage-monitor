@@ -126,6 +126,7 @@ class ForeignMarketBatch:
     splits: tuple[ForeignSplitEvent, ...]
     dividends: tuple[ForeignDividendEvent, ...]
     raw_payloads: Mapping[str, bytes]
+    source_started_at: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -1131,6 +1132,7 @@ def fetch_foreign_market_data(
             )
         ),
         raw_payloads,
+        started_at.isoformat(),
     )
 
 
@@ -1166,6 +1168,7 @@ def write_foreign_market_vintage(
             "format_version": FOREIGN_MARKET_VINTAGE_FORMAT_VERSION,
             "batch_id": batch.batch_id,
             "started_at": batch.started_at.isoformat(),
+            "source_started_at": batch.source_started_at,
             "start": batch.start.isoformat(),
             "end_exclusive": batch.end_exclusive.isoformat(),
             "exchange_config_sha256": batch.exchange_config_sha256,
