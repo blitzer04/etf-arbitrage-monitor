@@ -177,9 +177,10 @@ def basket_history(
     """
     if not snapshots:
         raise ValueError("At least one snapshot is required.")
-    all_splits = _split_union(snapshots)
-    dividends = _dividend_union(snapshots)
-    snapshots, duplicate_as_of_dropped = _validate_unique_as_of(snapshots)
+    input_snapshots = tuple(snapshots)
+    all_splits = _split_union(input_snapshots)
+    dividends = _dividend_union(input_snapshots)
+    snapshots, duplicate_as_of_dropped = _validate_unique_as_of(input_snapshots)
 
     history_parts: list[pd.DataFrame] = []
     snapshot_by_holdings_path: dict[str, BasketHistorySnapshot] = {}
@@ -313,7 +314,7 @@ def basket_history(
                     "holdings_vintage": str(snapshot.holdings.path),
                     "component_vintage": str(snapshot.components.path),
                 }
-                for snapshot in snapshots
+                for snapshot in input_snapshots
             ],
         },
         "status_counts": status_counts,

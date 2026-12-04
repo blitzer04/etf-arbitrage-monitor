@@ -649,9 +649,13 @@ def test_basket_history_preserves_events_from_dropped_duplicate_capture(
 ) -> None:
     universe, snapshot_paths, nav_path = _history_inputs(tmp_path)
     snapshots = _loaded_snapshots(universe, snapshot_paths)
+    event_component_path = _component_vintage(
+        tmp_path / "components",
+        datetime(2024, 7, 12, 1, tzinfo=UTC),
+        0.5,
+    )
     duplicate_components = replace(
-        snapshots[1].components,
-        dividends=(DividendEvent("AAA", date(2024, 7, 5), 0.5),),
+        load_component_vintage(event_component_path),
         splits=(SplitEvent("AAA", date(2024, 7, 8), 2, 1),),
     )
     duplicate_pair = BasketHistorySnapshot(snapshots[1].holdings, duplicate_components)
@@ -666,7 +670,7 @@ def test_basket_history_preserves_events_from_dropped_duplicate_capture(
         replace(snapshots[1].components, dividends=(), splits=()),
     )
 
-    history, _ = basket_history(
+    history, summary = basket_history(
         [snapshots[0], duplicate, current_without_events],
         load_nav_vintage(nav_path, universe).frame,
         nav_vintage=nav_path,
@@ -674,7 +678,16 @@ def test_basket_history_preserves_events_from_dropped_duplicate_capture(
     )
     current = history.loc[history["as_of"].eq(pd.Timestamp("2024-07-05"))].iloc[0]
 
-    assert current["ex_dividend_bps"] == pytest.approx(10_000.0 * 50.0 / (10.1 * 100.0))
+    assert current["ex_dividend_bps"] == pytest.approx(
+        10_000.0 * 50.0 / (10.1 * 100.0)
+    )
+    inputs = cast(dict[str, object], summary["inputs"])
+    input_snapshots = cast(list[dict[str, str]], inputs["snapshots"])
+    dropped = cast(list[dict[str, str]], summary["duplicate_as_of_dropped"])
+    assert dropped[0]["dropped_vintage"] == duplicate.holdings.path.name
+    assert str(duplicate.components.path) in [
+        snapshot["component_vintage"] for snapshot in input_snapshots
+    ]
 
 
 def test_basket_history_rejects_conflicting_dividends_across_vintages(
