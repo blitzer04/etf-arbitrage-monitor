@@ -28,9 +28,9 @@ from etf_monitor.holdings.store import load_holdings_vintage, write_holdings_vin
 from etf_monitor.holdings.vintage import VintageError
 from etf_monitor.issuer_nav.sources import NavSource
 from etf_monitor.providers.ssga_holdings import (
-    _quantity,
     FIXED_INCOME_HEADER,
     HoldingsPayloadError,
+    _quantity,
     parse_ssga_holdings,
 )
 from etf_monitor.providers.transport import ProviderTransportError

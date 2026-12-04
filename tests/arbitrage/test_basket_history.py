@@ -678,9 +678,7 @@ def test_basket_history_preserves_events_from_dropped_duplicate_capture(
     )
     current = history.loc[history["as_of"].eq(pd.Timestamp("2024-07-05"))].iloc[0]
 
-    assert current["ex_dividend_bps"] == pytest.approx(
-        10_000.0 * 50.0 / (10.1 * 100.0)
-    )
+    assert current["ex_dividend_bps"] == pytest.approx(10_000.0 * 50.0 / (10.1 * 100.0))
     inputs = cast(dict[str, object], summary["inputs"])
     input_snapshots = cast(list[dict[str, str]], inputs["snapshots"])
     dropped = cast(list[dict[str, str]], summary["duplicate_as_of_dropped"])

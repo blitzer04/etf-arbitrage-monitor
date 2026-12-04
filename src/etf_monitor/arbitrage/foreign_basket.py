@@ -240,9 +240,7 @@ def _capture_at_or_after_london_fx_bar_end(
     if pd.isna(captured) or captured.tzinfo is None:
         return False
     bar_end = pd.Timestamp(
-        datetime.combine(
-            session, time(16, 0), tzinfo=ZoneInfo("Europe/London")
-        )
+        datetime.combine(session, time(16, 0), tzinfo=ZoneInfo("Europe/London"))
     ).tz_convert("UTC")
     return captured.tz_convert("UTC") >= bar_end + pd.Timedelta(minutes=30)
 
