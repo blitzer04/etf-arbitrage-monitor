@@ -10,20 +10,20 @@ from the data and accounting artifacts that look like them.
 | Item | Detail |
 |---|---|
 | Universe | 25 SPDR ETFs: U.S. equity, U.S. and international bond, international equity |
-| Sample | Jan 2018 to Nov 2026, 55,575 fund-sessions |
+| Sample | Jan 2018 to 2026-12-01, 56,025 fund-sessions |
 | Data | SSGA NAV, shares outstanding and daily holdings; Yahoo prices and dividends; SEC N-CEN/SAI creation fees |
 | Stack | Python 3.12, pandas, NumPy, PyArrow/Parquet, exchange-calendars, uv, Ruff, mypy, pytest |
-| Tests | 399 automated tests, CI on Ubuntu and Windows |
+| Tests | 488 automated tests, CI on Ubuntu and Windows |
 
 ## Key findings
 
 | Finding | Result |
 |---|---|
-| Basket value vs NAV, after fixing a one-session holdings timing offset | **128 of 130** checks within 30 bps (13 U.S. equity funds, 10 daily snapshots); up to +1,035 bps before the fix |
-| Remaining basket drift | Matches ex-dividend receivables to a median **0.2 bps** |
-| AP response in high-yield, EM local and international government bond funds | **+18 to +26 pp** more likely to show net creations over the next 5 sessions after an out-of-band premium than after an in-band session |
-| AP response in U.S. large-cap equity funds | **~+4 pp**: their ~3 bps band is breached often, but most breaches are close-vs-NAV noise |
-| Event study, U.S. bond premium onsets | Creations jump one reported session after onset, with no pre-trend: post minus pre **+4.6 pp** (95% CI 2.1 to 6.9) |
+| Basket value vs NAV, after fixing a one-session holdings timing offset | **186 of 198** checks within 30 bps (13 U.S. equity funds, 18 daily snapshots; holdings as of 2026-11-04 to 2026-11-30); same-session gaps on the first snapshots reached +1,035 bps |
+| Remaining basket drift | Ex-dividend-adjusted residual median **0.5 bps** (37 intervals); all 12 checks outside 30 bps are XLE or XLP, with prior-interval adjusted residuals at most 1.3 bps |
+| AP response in high-yield, EM local and international government bond funds | **+19 to +26 pp** more likely to show net creations over the next 5 sessions after an out-of-band premium than after an in-band session |
+| AP response in U.S. large-cap equity funds | **+3.5 pp**: their ~3 bps band is breached often, but most breaches are close-vs-NAV noise |
+| Event study, U.S. bond premium onsets | Creations jump one reported session after onset, with no pre-trend: post minus pre **+4.4 pp** (95% CI 1.9 to 6.8; 636 onsets) |
 
 These results are consistent with AP arbitrage on the premium side. They are
 descriptive, not causal proof, and not a trading signal. See
@@ -72,9 +72,9 @@ covered by tests.
 
 | Pitfall | Symptom | Fix |
 |---|---|---|
-| Holdings dated one session early | SSGA holdings labelled "As of D" are the D+1 portfolio; same-session gaps reached +1,035 bps | Compare D holdings with D+1 component closes and D+1 NAV (`next_session`) |
+| Holdings dated one session early | On the first snapshots, SSGA holdings labelled "As of D" are the D+1 portfolio; same-session gaps reached +1,035 bps | Compare D holdings with D+1 component closes and D+1 NAV (`next_session`) |
 | Split adjustment | Yahoo back-adjusts closes for splits but issuer NAV does not; fake -5,000 bps discounts before XLK's split | Convert prices back to as-traded using split events from the raw payloads |
-| Dividend receivables | Basket value drifts down on ex-dates because NAV includes receivables the holdings file omits | Reconcile gap changes against ex-dividend amounts (median residual 0.2 bps) |
+| Dividend receivables | Basket value drifts down on ex-dates because NAV includes receivables the holdings file omits | Reconcile gap changes against ex-dividend amounts (refreshed median absolute residual 0.5 bps) |
 | Stale international NAV | Foreign-close NAVs create mechanical premiums when U.S. markets move | Tag stale-NAV sessions and test them as a placebo |
 | Late share reporting | SSGA reports shares one session after the trade date | Start response windows at t+1 |
 | Large integers | Share counts above 2^53 lose precision as floats | Take integer differences before converting |
@@ -115,7 +115,8 @@ Run with `etf-monitor ap-identification` and `etf-monitor ap-6c11-did`.
   from a private model with only SPY and EUR/USD factors (out-of-sample R² is
   at or below zero for GII and GNR).
 - The basket model omits dividend receivables, so only gap changes are
-  reconciled, not levels. The basket sample is 10 daily snapshots (Nov 2026).
+  reconciled, not levels. The basket sample is 18 daily snapshots (holdings
+  as of 2026-11-04 to 2026-11-30).
 - Five-session response windows overlap.
 
 ## Data policy

@@ -1,0 +1,121 @@
+EUR:
+  NA:
+    suffix: ".AS"
+    timezone: Europe/Amsterdam
+    calendar: XAMS
+  GY:
+    suffix: ".DE"
+    timezone: Europe/Berlin
+    calendar: XETR
+  FP:
+    suffix: ".PA"
+    timezone: Europe/Paris
+    calendar: XPAR
+  IM:
+    suffix: ".MI"
+    timezone: Europe/Rome
+    calendar: XMIL
+  SM:
+    suffix: ".MC"
+    timezone: Europe/Madrid
+    calendar: XMAD
+  BB:
+    suffix: ".BR"
+    timezone: Europe/Brussels
+    calendar: XBRU
+  FH:
+    suffix: ".HE"
+    timezone: Europe/Helsinki
+    calendar: XHEL
+  ID:
+    suffix: ".IR"
+    timezone: Europe/Dublin
+    calendar: XDUB
+  PL:
+    suffix: ".LS"
+    timezone: Europe/Lisbon
+    calendar: XLIS
+  AV:
+    suffix: ".VI"
+    timezone: Europe/Vienna
+    calendar: XWBO
+GBP:
+  LN:
+    suffix: ".L"
+    timezone: Europe/London
+    calendar: XLON
+JPY:
+  JT:
+    suffix: ".T"
+    timezone: Asia/Tokyo
+    calendar: XTKS
+CAD:
+  CN:
+    suffix: ".TO"
+    timezone: America/Toronto
+    calendar: XTSE
+CHF:
+  SW:
+    suffix: ".SW"
+    timezone: Europe/Zurich
+    calendar: XSWX
+AUD:
+  AU:
+    suffix: ".AX"
+    timezone: Australia/Sydney
+    calendar: XASX
+HKD:
+  HK:
+    suffix: ".HK"
+    timezone: Asia/Hong_Kong
+    calendar: XHKG
+KRW:
+  KS:
+    suffix: ".KS"
+    timezone: Asia/Seoul
+    calendar: XKRX
+  KQ:
+    suffix: ".KQ"
+    timezone: Asia/Seoul
+    calendar: XKRX
+SEK:
+  SS:
+    suffix: ".ST"
+    timezone: Europe/Stockholm
+    calendar: XSTO
+DKK:
+  DC:
+    suffix: ".CO"
+    timezone: Europe/Copenhagen
+    calendar: XCSE
+NOK:
+  "NO":
+    suffix: ".OL"
+    timezone: Europe/Oslo
+    calendar: XOSL
+SGD:
+  SP:
+    suffix: ".SI"
+    timezone: Asia/Singapore
+    calendar: XSES
+NZD:
+  NZ:
+    suffix: ".NZ"
+    timezone: Pacific/Auckland
+    calendar: XNZE
+ILS:
+  IT:
+    suffix: ".TA"
+    timezone: Asia/Jerusalem
+    calendar: XTAE
+USD:
+  US:
+    suffix: ""
+    timezone: America/New_York
+    calendar: XNYS
+  LI:
+    suffix: ".IL"
+    timezone: Europe/London
+    calendar: XLON
+# RUB was present as a material GNR cash line, but no RUB security was held.
+RUB: {}

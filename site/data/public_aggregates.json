@@ -3,9 +3,9 @@
     {
       "asset_class": "developed_intl_equity",
       "basis": "selected",
-      "matched_flow_share": 0.1096,
-      "median_net_per_cu_usd": 3780,
-      "n_out_of_band": 812,
+      "matched_flow_share": 0.1104,
+      "median_net_per_cu_usd": 3890,
+      "n_out_of_band": 815,
       "n_sessions": 1413
     },
     {
@@ -38,7 +38,7 @@
       "matched_flow_share": 0.6954,
       "median_net_per_cu_usd": 11650,
       "n_out_of_band": 939,
-      "n_sessions": 4468
+      "n_sessions": 4482
     },
     {
       "asset_class": "us_investment_grade_bond",
@@ -46,7 +46,7 @@
       "matched_flow_share": 0.5318,
       "median_net_per_cu_usd": 840,
       "n_out_of_band": 299,
-      "n_sessions": 4468
+      "n_sessions": 4482
     },
     {
       "asset_class": "us_treasury_bills",
@@ -54,132 +54,132 @@
       "matched_flow_share": 0.4912,
       "median_net_per_cu_usd": 70,
       "n_out_of_band": 57,
-      "n_sessions": 2234
+      "n_sessions": 2241
     }
   ],
   "basket_check": {
     "alignment": "next_session",
-    "exdiv_median_abs_residual_bps": 0.2,
-    "n_checks": 130,
-    "n_within_30bps": 128
+    "exdiv_median_abs_residual_bps": 0.5,
+    "n_checks": 198,
+    "n_within_30bps": 186
   },
   "event_study": {
     "groups": [
       {
         "group": "developed_intl_equity:discount",
-        "n_events": 1429,
+        "n_events": 1442,
         "points": [
           {
             "ci_high_pp": 1.7,
-            "ci_low_pp": -1.0,
+            "ci_low_pp": -1.1,
             "k": -5,
-            "mean_pp": 0.4
+            "mean_pp": 0.3
           },
           {
             "ci_high_pp": 3.4,
-            "ci_low_pp": 0.3,
+            "ci_low_pp": 0.5,
             "k": -4,
             "mean_pp": 1.9
           },
           {
-            "ci_high_pp": 2.4,
-            "ci_low_pp": -0.5,
+            "ci_high_pp": 2.0,
+            "ci_low_pp": -0.4,
             "k": -3,
-            "mean_pp": 0.9
-          },
-          {
-            "ci_high_pp": 3.5,
-            "ci_low_pp": 0.5,
-            "k": -2,
-            "mean_pp": 1.9
-          },
-          {
-            "ci_high_pp": 1.7,
-            "ci_low_pp": -0.2,
-            "k": -1,
             "mean_pp": 0.8
           },
           {
-            "ci_high_pp": 3.2,
-            "ci_low_pp": -0.1,
+            "ci_high_pp": 3.4,
+            "ci_low_pp": 0.3,
+            "k": -2,
+            "mean_pp": 1.7
+          },
+          {
+            "ci_high_pp": 1.8,
+            "ci_low_pp": -0.3,
+            "k": -1,
+            "mean_pp": 0.7
+          },
+          {
+            "ci_high_pp": 3.1,
+            "ci_low_pp": -0.0,
             "k": 0,
-            "mean_pp": 1.5
+            "mean_pp": 1.4
           },
           {
             "ci_high_pp": 2.7,
-            "ci_low_pp": -0.2,
+            "ci_low_pp": -0.3,
             "k": 1,
-            "mean_pp": 1.2
+            "mean_pp": 1.1
           },
           {
             "ci_high_pp": 4.1,
-            "ci_low_pp": 1.4,
+            "ci_low_pp": 1.3,
             "k": 2,
-            "mean_pp": 2.6
-          },
-          {
-            "ci_high_pp": 2.4,
-            "ci_low_pp": -0.1,
-            "k": 3,
-            "mean_pp": 1.2
+            "mean_pp": 2.5
           },
           {
             "ci_high_pp": 2.7,
-            "ci_low_pp": -0.1,
-            "k": 4,
+            "ci_low_pp": 0.0,
+            "k": 3,
             "mean_pp": 1.3
           },
           {
             "ci_high_pp": 2.5,
             "ci_low_pp": -0.1,
+            "k": 4,
+            "mean_pp": 1.3
+          },
+          {
+            "ci_high_pp": 2.4,
+            "ci_low_pp": -0.3,
             "k": 5,
-            "mean_pp": 1.1
+            "mean_pp": 1.0
           }
         ]
       },
       {
         "group": "developed_intl_equity:premium",
-        "n_events": 1866,
+        "n_events": 1885,
         "points": [
           {
             "ci_high_pp": 2.9,
-            "ci_low_pp": 0.1,
+            "ci_low_pp": -0.1,
             "k": -5,
-            "mean_pp": 1.4
+            "mean_pp": 1.5
           },
           {
-            "ci_high_pp": 2.8,
-            "ci_low_pp": 0.2,
+            "ci_high_pp": 2.6,
+            "ci_low_pp": 0.1,
             "k": -4,
-            "mean_pp": 1.4
+            "mean_pp": 1.3
           },
           {
-            "ci_high_pp": 3.5,
+            "ci_high_pp": 3.7,
             "ci_low_pp": -0.0,
             "k": -3,
             "mean_pp": 1.8
           },
           {
             "ci_high_pp": 2.8,
-            "ci_low_pp": 0.1,
+            "ci_low_pp": 0.2,
             "k": -2,
-            "mean_pp": 1.4
+            "mean_pp": 1.5
           },
           {
-            "ci_high_pp": 3.6,
+            "ci_high_pp": 3.5,
             "ci_low_pp": 1.2,
             "k": -1,
             "mean_pp": 2.4
           },
           {
-            "ci_high_pp": 3.3,
-            "ci_low_pp": 0.2,
+            "ci_high_pp": 3.2,
+            "ci_low_pp": 0.1,
             "k": 0,
             "mean_pp": 1.7
           },
           {
-            "ci_high_pp": 3.9,
-            "ci_low_pp": 0.9,
+            "ci_high_pp": 4.0,
+            "ci_low_pp": 0.8,
             "k": 1,
             "mean_pp": 2.5
           },
@@ -190,19 +190,19 @@
             "mean_pp": 1.5
           },
           {
-            "ci_high_pp": 3.6,
+            "ci_high_pp": 3.7,
             "ci_low_pp": 0.3,
             "k": 3,
             "mean_pp": 2.0
           },
           {
-            "ci_high_pp": 3.8,
-            "ci_low_pp": 0.6,
+            "ci_high_pp": 3.9,
+            "ci_low_pp": 0.5,
             "k": 4,
-            "mean_pp": 2.3
+            "mean_pp": 2.2
           },
           {
-            "ci_high_pp": 3.2,
+            "ci_high_pp": 3.0,
             "ci_low_pp": 0.1,
             "k": 5,
             "mean_pp": 1.8
@@ -211,7 +211,7 @@
       },
       {
         "group": "em_equity:discount",
-        "n_events": 366,
+        "n_events": 370,
         "points": [
           {
             "ci_high_pp": 1.2,
@@ -223,35 +223,35 @@
             "ci_high_pp": 4.0,
             "ci_low_pp": 0.4,
             "k": -4,
-            "mean_pp": 2.0
+            "mean_pp": 1.9
           },
           {
-            "ci_high_pp": 2.4,
-            "ci_low_pp": -0.7,
+            "ci_high_pp": 2.7,
+            "ci_low_pp": -0.5,
             "k": -3,
-            "mean_pp": 0.9
+            "mean_pp": 0.8
           },
           {
-            "ci_high_pp": 1.8,
-            "ci_low_pp": -1.4,
+            "ci_high_pp": 1.7,
+            "ci_low_pp": -1.3,
             "k": -2,
             "mean_pp": 0.0
           },
           {
-            "ci_high_pp": 2.2,
+            "ci_high_pp": 2.1,
             "ci_low_pp": -0.3,
             "k": -1,
-            "mean_pp": 0.9
+            "mean_pp": 0.8
           },
           {
-            "ci_high_pp": 2.9,
-            "ci_low_pp": -0.5,
+            "ci_high_pp": 3.3,
+            "ci_low_pp": -0.4,
             "k": 0,
             "mean_pp": 1.1
           },
           {
-            "ci_high_pp": 1.1,
-            "ci_low_pp": -1.6,
+            "ci_high_pp": 0.9,
+            "ci_low_pp": -1.5,
             "k": 1,
             "mean_pp": -0.2
           },
@@ -263,18 +263,18 @@
           },
           {
             "ci_high_pp": 1.7,
-            "ci_low_pp": -0.9,
+            "ci_low_pp": -1.0,
             "k": 3,
             "mean_pp": 0.3
           },
           {
-            "ci_high_pp": 0.4,
-            "ci_low_pp": -1.9,
+            "ci_high_pp": 0.5,
+            "ci_low_pp": -1.8,
             "k": 4,
             "mean_pp": -0.8
           },
           {
-            "ci_high_pp": 1.6,
+            "ci_high_pp": 1.7,
             "ci_low_pp": -0.3,
             "k": 5,
             "mean_pp": 0.6
@@ -283,73 +283,73 @@
       },
       {
         "group": "em_equity:premium",
-        "n_events": 455,
+        "n_events": 460,
         "points": [
           {
-            "ci_high_pp": 5.0,
-            "ci_low_pp": -0.9,
+            "ci_high_pp": 4.7,
+            "ci_low_pp": -1.3,
             "k": -5,
-            "mean_pp": 1.8
+            "mean_pp": 1.6
           },
           {
-            "ci_high_pp": 5.5,
-            "ci_low_pp": -0.1,
+            "ci_high_pp": 5.6,
+            "ci_low_pp": -0.3,
             "k": -4,
-            "mean_pp": 2.6
+            "mean_pp": 2.5
           },
           {
-            "ci_high_pp": 2.6,
-            "ci_low_pp": -2.5,
+            "ci_high_pp": 3.1,
+            "ci_low_pp": -2.6,
             "k": -3,
-            "mean_pp": -0.0
+            "mean_pp": 0.1
           },
           {
             "ci_high_pp": 4.3,
-            "ci_low_pp": -0.8,
+            "ci_low_pp": -1.3,
             "k": -2,
-            "mean_pp": 1.5
+            "mean_pp": 1.4
           },
           {
-            "ci_high_pp": 4.0,
-            "ci_low_pp": -0.5,
+            "ci_high_pp": 3.8,
+            "ci_low_pp": -0.9,
             "k": -1,
-            "mean_pp": 1.8
+            "mean_pp": 1.6
           },
           {
-            "ci_high_pp": 5.5,
+            "ci_high_pp": 5.7,
             "ci_low_pp": -1.3,
             "k": 0,
             "mean_pp": 2.0
           },
           {
-            "ci_high_pp": 3.6,
-            "ci_low_pp": -1.5,
+            "ci_high_pp": 3.8,
+            "ci_low_pp": -1.7,
             "k": 1,
-            "mean_pp": 1.1
+            "mean_pp": 1.0
           },
           {
-            "ci_high_pp": 6.4,
-            "ci_low_pp": 0.6,
+            "ci_high_pp": 7.2,
+            "ci_low_pp": 0.5,
             "k": 2,
-            "mean_pp": 3.7
+            "mean_pp": 3.8
           },
           {
-            "ci_high_pp": 5.1,
-            "ci_low_pp": 0.3,
+            "ci_high_pp": 4.9,
+            "ci_low_pp": 0.1,
             "k": 3,
-            "mean_pp": 2.6
+            "mean_pp": 2.5
           },
           {
-            "ci_high_pp": 4.7,
-            "ci_low_pp": -1.2,
+            "ci_high_pp": 4.8,
+            "ci_low_pp": -1.3,
             "k": 4,
-            "mean_pp": 1.5
+            "mean_pp": 1.6
           },
           {
-            "ci_high_pp": 6.2,
-            "ci_low_pp": 0.2,
+            "ci_high_pp": 6.0,
+            "ci_low_pp": 0.0,
             "k": 5,
-            "mean_pp": 3.1
+            "mean_pp": 2.9
           }
         ]
       },
@@ -358,68 +358,68 @@
         "n_events": 139,
         "points": [
           {
-            "ci_high_pp": 5.7,
-            "ci_low_pp": -0.5,
+            "ci_high_pp": 4.8,
+            "ci_low_pp": -0.7,
             "k": -5,
-            "mean_pp": 2.1
+            "mean_pp": 2.2
           },
           {
             "ci_high_pp": 5.8,
-            "ci_low_pp": -1.0,
+            "ci_low_pp": -0.6,
             "k": -4,
-            "mean_pp": 2.1
+            "mean_pp": 2.2
           },
           {
-            "ci_high_pp": 5.5,
-            "ci_low_pp": -0.6,
+            "ci_high_pp": 5.1,
+            "ci_low_pp": -0.5,
             "k": -3,
-            "mean_pp": 2.1
+            "mean_pp": 2.2
           },
           {
             "ci_high_pp": 6.7,
-            "ci_low_pp": -0.4,
+            "ci_low_pp": -0.2,
             "k": -2,
             "mean_pp": 2.9
           },
           {
-            "ci_high_pp": 12.3,
-            "ci_low_pp": 2.4,
+            "ci_high_pp": 12.7,
+            "ci_low_pp": 2.8,
             "k": -1,
             "mean_pp": 7.2
           },
           {
-            "ci_high_pp": 4.5,
+            "ci_high_pp": 4.4,
             "ci_low_pp": -1.2,
             "k": 0,
-            "mean_pp": 1.4
+            "mean_pp": 1.5
           },
           {
-            "ci_high_pp": 6.5,
-            "ci_low_pp": -0.3,
+            "ci_high_pp": 6.3,
+            "ci_low_pp": -0.1,
             "k": 1,
             "mean_pp": 2.9
           },
           {
-            "ci_high_pp": 11.1,
+            "ci_high_pp": 10.9,
             "ci_low_pp": 1.4,
             "k": 2,
-            "mean_pp": 5.7
+            "mean_pp": 5.8
           },
           {
-            "ci_high_pp": 9.5,
-            "ci_low_pp": 1.1,
+            "ci_high_pp": 9.1,
+            "ci_low_pp": 0.8,
             "k": 3,
             "mean_pp": 5.0
           },
           {
-            "ci_high_pp": 12.1,
+            "ci_high_pp": 12.2,
             "ci_low_pp": 2.5,
             "k": 4,
             "mean_pp": 7.2
           },
           {
-            "ci_high_pp": 8.6,
-            "ci_low_pp": 1.4,
+            "ci_high_pp": 8.9,
+            "ci_low_pp": 1.6,
             "k": 5,
             "mean_pp": 5.0
           }
@@ -427,95 +427,95 @@
       },
       {
         "group": "em_local_bond:premium",
-        "n_events": 221,
+        "n_events": 222,
         "points": [
           {
-            "ci_high_pp": 7.5,
-            "ci_low_pp": -0.9,
+            "ci_high_pp": 8.1,
+            "ci_low_pp": -0.2,
             "k": -5,
-            "mean_pp": 3.1
+            "mean_pp": 3.5
           },
           {
-            "ci_high_pp": 13.4,
+            "ci_high_pp": 13.3,
             "ci_low_pp": 3.8,
             "k": -4,
-            "mean_pp": 8.6
+            "mean_pp": 8.5
           },
           {
-            "ci_high_pp": 6.9,
-            "ci_low_pp": -3.1,
+            "ci_high_pp": 6.4,
+            "ci_low_pp": -3.7,
             "k": -3,
-            "mean_pp": 1.8
+            "mean_pp": 1.7
           },
           {
             "ci_high_pp": 7.1,
-            "ci_low_pp": -0.9,
+            "ci_low_pp": -1.6,
             "k": -2,
             "mean_pp": 2.6
           },
           {
-            "ci_high_pp": 8.6,
-            "ci_low_pp": -1.1,
+            "ci_high_pp": 8.5,
+            "ci_low_pp": -0.7,
             "k": -1,
-            "mean_pp": 4.0
+            "mean_pp": 3.9
           },
           {
-            "ci_high_pp": 12.9,
-            "ci_low_pp": 2.0,
+            "ci_high_pp": 12.3,
+            "ci_low_pp": 1.1,
             "k": 0,
             "mean_pp": 7.1
           },
           {
-            "ci_high_pp": 4.6,
-            "ci_low_pp": -4.2,
+            "ci_high_pp": 5.2,
+            "ci_low_pp": -3.6,
             "k": 1,
-            "mean_pp": -0.1
+            "mean_pp": 0.3
           },
           {
-            "ci_high_pp": 17.4,
-            "ci_low_pp": 7.3,
+            "ci_high_pp": 16.7,
+            "ci_low_pp": 7.0,
             "k": 2,
-            "mean_pp": 12.1
+            "mean_pp": 12.0
           },
           {
-            "ci_high_pp": 13.9,
-            "ci_low_pp": 4.2,
+            "ci_high_pp": 13.5,
+            "ci_low_pp": 4.4,
             "k": 3,
             "mean_pp": 8.9
           },
           {
-            "ci_high_pp": 11.8,
-            "ci_low_pp": 3.5,
+            "ci_high_pp": 12.4,
+            "ci_low_pp": 3.6,
             "k": 4,
             "mean_pp": 8.0
           },
           {
-            "ci_high_pp": 16.0,
-            "ci_low_pp": 5.3,
+            "ci_high_pp": 16.2,
+            "ci_low_pp": 5.4,
             "k": 5,
-            "mean_pp": 10.3
+            "mean_pp": 10.7
           }
         ]
       },
       {
         "group": "intl_government_bond:discount",
-        "n_events": 260,
+        "n_events": 261,
         "points": [
           {
-            "ci_high_pp": 3.0,
-            "ci_low_pp": -3.2,
+            "ci_high_pp": 2.9,
+            "ci_low_pp": -3.4,
             "k": -5,
             "mean_pp": -0.2
           },
           {
-            "ci_high_pp": 2.6,
-            "ci_low_pp": -2.1,
+            "ci_high_pp": 2.9,
+            "ci_low_pp": -1.8,
             "k": -4,
             "mean_pp": 0.2
           },
           {
-            "ci_high_pp": 5.8,
-            "ci_low_pp": -0.2,
+            "ci_high_pp": 6.1,
+            "ci_low_pp": 0.2,
             "k": -3,
             "mean_pp": 2.9
           },
@@ -526,200 +526,200 @@
             "mean_pp": 2.9
           },
           {
-            "ci_high_pp": 2.3,
-            "ci_low_pp": -2.3,
+            "ci_high_pp": 2.2,
+            "ci_low_pp": -2.2,
             "k": -1,
             "mean_pp": -0.2
           },
           {
-            "ci_high_pp": 4.5,
-            "ci_low_pp": -2.8,
+            "ci_high_pp": 4.2,
+            "ci_low_pp": -2.5,
             "k": 0,
             "mean_pp": 0.6
           },
           {
-            "ci_high_pp": 8.8,
-            "ci_low_pp": 1.3,
+            "ci_high_pp": 9.1,
+            "ci_low_pp": 1.9,
             "k": 1,
             "mean_pp": 5.2
           },
           {
-            "ci_high_pp": 5.5,
-            "ci_low_pp": -1.0,
+            "ci_high_pp": 5.4,
+            "ci_low_pp": -0.7,
             "k": 2,
             "mean_pp": 2.1
           },
           {
-            "ci_high_pp": 4.3,
-            "ci_low_pp": -1.9,
+            "ci_high_pp": 4.6,
+            "ci_low_pp": -1.5,
             "k": 3,
-            "mean_pp": 1.3
+            "mean_pp": 1.4
           },
           {
-            "ci_high_pp": 7.2,
-            "ci_low_pp": -0.2,
+            "ci_high_pp": 6.7,
+            "ci_low_pp": -0.6,
             "k": 4,
             "mean_pp": 3.3
           },
           {
-            "ci_high_pp": 4.3,
+            "ci_high_pp": 4.7,
             "ci_low_pp": -1.6,
             "k": 5,
-            "mean_pp": 1.3
+            "mean_pp": 1.4
           }
         ]
       },
       {
         "group": "intl_government_bond:premium",
-        "n_events": 357,
+        "n_events": 364,
         "points": [
           {
-            "ci_high_pp": 7.5,
-            "ci_low_pp": 2.2,
+            "ci_high_pp": 7.1,
+            "ci_low_pp": 2.3,
             "k": -5,
-            "mean_pp": 4.8
-          },
-          {
-            "ci_high_pp": 5.1,
-            "ci_low_pp": -0.5,
-            "k": -4,
-            "mean_pp": 2.2
-          },
-          {
-            "ci_high_pp": 7.4,
-            "ci_low_pp": 0.8,
-            "k": -3,
-            "mean_pp": 3.9
+            "mean_pp": 4.6
           },
           {
             "ci_high_pp": 5.2,
-            "ci_low_pp": -0.3,
-            "k": -2,
-            "mean_pp": 2.2
-          },
-          {
-            "ci_high_pp": 4.5,
-            "ci_low_pp": -0.8,
-            "k": -1,
-            "mean_pp": 1.7
-          },
-          {
-            "ci_high_pp": 7.2,
-            "ci_low_pp": 0.5,
-            "k": 0,
-            "mean_pp": 3.9
+            "ci_low_pp": -0.2,
+            "k": -4,
+            "mean_pp": 2.4
           },
           {
             "ci_high_pp": 7.1,
-            "ci_low_pp": -0.1,
-            "k": 1,
-            "mean_pp": 3.4
+            "ci_low_pp": 0.6,
+            "k": -3,
+            "mean_pp": 3.8
           },
           {
-            "ci_high_pp": 9.7,
-            "ci_low_pp": 2.4,
-            "k": 2,
-            "mean_pp": 5.9
+            "ci_high_pp": 5.4,
+            "ci_low_pp": -0.1,
+            "k": -2,
+            "mean_pp": 2.7
+          },
+          {
+            "ci_high_pp": 4.2,
+            "ci_low_pp": -0.9,
+            "k": -1,
+            "mean_pp": 1.6
+          },
+          {
+            "ci_high_pp": 8.0,
+            "ci_low_pp": 0.6,
+            "k": 0,
+            "mean_pp": 4.3
+          },
+          {
+            "ci_high_pp": 6.8,
+            "ci_low_pp": 0.0,
+            "k": 1,
+            "mean_pp": 3.2
           },
           {
             "ci_high_pp": 9.6,
-            "ci_low_pp": 2.2,
+            "ci_low_pp": 2.6,
+            "k": 2,
+            "mean_pp": 6.0
+          },
+          {
+            "ci_high_pp": 9.3,
+            "ci_low_pp": 2.0,
             "k": 3,
-            "mean_pp": 5.6
+            "mean_pp": 5.5
           },
           {
             "ci_high_pp": 7.6,
-            "ci_low_pp": 0.9,
+            "ci_low_pp": 1.4,
             "k": 4,
-            "mean_pp": 4.2
+            "mean_pp": 4.4
           },
           {
-            "ci_high_pp": 9.2,
-            "ci_low_pp": 1.3,
+            "ci_high_pp": 8.7,
+            "ci_low_pp": 1.2,
             "k": 5,
-            "mean_pp": 5.0
+            "mean_pp": 4.9
           }
         ]
       },
       {
         "group": "intl_stale:discount",
-        "n_events": 2194,
+        "n_events": 2212,
         "points": [
           {
-            "ci_high_pp": 1.6,
+            "ci_high_pp": 1.5,
             "ci_low_pp": -0.3,
             "k": -5,
-            "mean_pp": 0.7
+            "mean_pp": 0.6
           },
           {
             "ci_high_pp": 3.2,
-            "ci_low_pp": 0.8,
+            "ci_low_pp": 1.0,
             "k": -4,
             "mean_pp": 2.0
           },
           {
-            "ci_high_pp": 2.6,
-            "ci_low_pp": 0.5,
+            "ci_high_pp": 2.4,
+            "ci_low_pp": 0.6,
             "k": -3,
             "mean_pp": 1.5
           },
           {
-            "ci_high_pp": 3.4,
-            "ci_low_pp": 0.9,
+            "ci_high_pp": 3.3,
+            "ci_low_pp": 0.8,
             "k": -2,
             "mean_pp": 2.0
           },
           {
             "ci_high_pp": 2.2,
-            "ci_low_pp": 0.6,
+            "ci_low_pp": 0.4,
             "k": -1,
-            "mean_pp": 1.4
+            "mean_pp": 1.3
           },
           {
-            "ci_high_pp": 3.1,
-            "ci_low_pp": 0.3,
+            "ci_high_pp": 2.8,
+            "ci_low_pp": 0.5,
             "k": 0,
             "mean_pp": 1.6
           },
           {
             "ci_high_pp": 2.8,
-            "ci_low_pp": 0.9,
+            "ci_low_pp": 0.8,
             "k": 1,
-            "mean_pp": 1.9
+            "mean_pp": 1.8
           },
           {
             "ci_high_pp": 3.9,
             "ci_low_pp": 1.8,
             "k": 2,
-            "mean_pp": 2.9
+            "mean_pp": 2.8
           },
           {
-            "ci_high_pp": 2.6,
-            "ci_low_pp": 0.6,
+            "ci_high_pp": 2.7,
+            "ci_low_pp": 0.7,
             "k": 3,
-            "mean_pp": 1.6
+            "mean_pp": 1.7
           },
           {
-            "ci_high_pp": 3.0,
+            "ci_high_pp": 2.8,
             "ci_low_pp": 0.9,
             "k": 4,
             "mean_pp": 1.9
           },
           {
             "ci_high_pp": 2.6,
-            "ci_low_pp": 0.7,
+            "ci_low_pp": 0.5,
             "k": 5,
-            "mean_pp": 1.6
+            "mean_pp": 1.5
           }
         ]
       },
       {
         "group": "intl_stale:premium",
-        "n_events": 2899,
+        "n_events": 2931,
         "points": [
           {
-            "ci_high_pp": 2.7,
-            "ci_low_pp": 0.7,
+            "ci_high_pp": 2.8,
+            "ci_low_pp": 0.8,
             "k": -5,
             "mean_pp": 1.7
           },
@@ -727,59 +727,59 @@
             "ci_high_pp": 3.0,
             "ci_low_pp": 0.7,
             "k": -4,
-            "mean_pp": 1.9
+            "mean_pp": 1.8
           },
           {
-            "ci_high_pp": 2.9,
-            "ci_low_pp": 0.2,
+            "ci_high_pp": 2.7,
+            "ci_low_pp": 0.3,
             "k": -3,
+            "mean_pp": 1.5
+          },
+          {
+            "ci_high_pp": 2.6,
+            "ci_low_pp": 0.3,
+            "k": -2,
             "mean_pp": 1.4
           },
           {
-            "ci_high_pp": 2.5,
-            "ci_low_pp": 0.2,
-            "k": -2,
-            "mean_pp": 1.3
-          },
-          {
-            "ci_high_pp": 2.9,
-            "ci_low_pp": 1.0,
+            "ci_high_pp": 3.0,
+            "ci_low_pp": 0.9,
             "k": -1,
-            "mean_pp": 2.0
+            "mean_pp": 1.9
           },
           {
             "ci_high_pp": 3.5,
-            "ci_low_pp": 0.6,
+            "ci_low_pp": 0.9,
             "k": 0,
             "mean_pp": 2.1
           },
           {
-            "ci_high_pp": 3.1,
-            "ci_low_pp": 0.5,
+            "ci_high_pp": 3.2,
+            "ci_low_pp": 0.6,
             "k": 1,
             "mean_pp": 1.8
           },
           {
             "ci_high_pp": 4.1,
-            "ci_low_pp": 1.6,
+            "ci_low_pp": 1.7,
             "k": 2,
-            "mean_pp": 2.8
+            "mean_pp": 2.9
           },
           {
-            "ci_high_pp": 4.1,
-            "ci_low_pp": 1.4,
+            "ci_high_pp": 4.0,
+            "ci_low_pp": 1.5,
             "k": 3,
             "mean_pp": 2.7
           },
           {
-            "ci_high_pp": 3.6,
+            "ci_high_pp": 3.8,
             "ci_low_pp": 1.2,
             "k": 4,
             "mean_pp": 2.5
           },
           {
-            "ci_high_pp": 3.9,
-            "ci_low_pp": 1.3,
+            "ci_high_pp": 3.8,
+            "ci_low_pp": 1.5,
             "k": 5,
             "mean_pp": 2.7
           }
@@ -790,220 +790,220 @@
         "n_events": 187,
         "points": [
           {
-            "ci_high_pp": 17.6,
-            "ci_low_pp": 1.9,
+            "ci_high_pp": 16.8,
+            "ci_low_pp": 2.6,
             "k": -5,
             "mean_pp": 9.8
           },
           {
-            "ci_high_pp": 27.4,
-            "ci_low_pp": 11.3,
+            "ci_high_pp": 27.6,
+            "ci_low_pp": 11.7,
             "k": -4,
             "mean_pp": 18.9
           },
           {
-            "ci_high_pp": 22.2,
-            "ci_low_pp": 7.1,
+            "ci_high_pp": 23.6,
+            "ci_low_pp": 6.9,
             "k": -3,
             "mean_pp": 15.1
           },
           {
-            "ci_high_pp": 22.3,
-            "ci_low_pp": 9.8,
+            "ci_high_pp": 22.2,
+            "ci_low_pp": 10.1,
             "k": -2,
-            "mean_pp": 15.6
+            "mean_pp": 15.7
           },
           {
-            "ci_high_pp": 22.2,
-            "ci_low_pp": 8.7,
+            "ci_high_pp": 21.3,
+            "ci_low_pp": 8.6,
             "k": -1,
             "mean_pp": 15.1
           },
           {
-            "ci_high_pp": 29.3,
-            "ci_low_pp": 12.7,
+            "ci_high_pp": 29.7,
+            "ci_low_pp": 12.9,
             "k": 0,
             "mean_pp": 21.0
           },
           {
-            "ci_high_pp": 37.8,
-            "ci_low_pp": 22.6,
+            "ci_high_pp": 38.7,
+            "ci_low_pp": 22.3,
             "k": 1,
             "mean_pp": 31.2
           },
           {
-            "ci_high_pp": 26.5,
-            "ci_low_pp": 12.7,
+            "ci_high_pp": 25.8,
+            "ci_low_pp": 12.3,
             "k": 2,
             "mean_pp": 19.4
           },
           {
-            "ci_high_pp": 17.1,
-            "ci_low_pp": 2.4,
+            "ci_high_pp": 17.8,
+            "ci_low_pp": 2.7,
             "k": 3,
             "mean_pp": 9.8
           },
           {
-            "ci_high_pp": 12.0,
-            "ci_low_pp": -0.6,
+            "ci_high_pp": 12.5,
+            "ci_low_pp": -1.2,
             "k": 4,
             "mean_pp": 5.5
           },
           {
-            "ci_high_pp": 12.9,
-            "ci_low_pp": 0.2,
+            "ci_high_pp": 13.2,
+            "ci_low_pp": -0.1,
             "k": 5,
-            "mean_pp": 6.0
+            "mean_pp": 6.1
           }
         ]
       },
       {
         "group": "us_bond:premium",
-        "n_events": 633,
+        "n_events": 636,
         "points": [
           {
-            "ci_high_pp": 4.6,
-            "ci_low_pp": -4.2,
+            "ci_high_pp": 4.4,
+            "ci_low_pp": -4.3,
             "k": -5,
             "mean_pp": 0.3
           },
           {
-            "ci_high_pp": 7.3,
+            "ci_high_pp": 7.7,
             "ci_low_pp": -0.5,
             "k": -4,
-            "mean_pp": 3.5
+            "mean_pp": 3.7
           },
           {
-            "ci_high_pp": 5.9,
-            "ci_low_pp": -2.7,
+            "ci_high_pp": 6.3,
+            "ci_low_pp": -2.6,
             "k": -3,
-            "mean_pp": 1.5
+            "mean_pp": 1.7
           },
           {
-            "ci_high_pp": 5.7,
-            "ci_low_pp": -4.1,
+            "ci_high_pp": 5.1,
+            "ci_low_pp": -3.0,
             "k": -2,
-            "mean_pp": 1.0
+            "mean_pp": 1.1
           },
           {
             "ci_high_pp": 5.8,
-            "ci_low_pp": -1.7,
+            "ci_low_pp": -1.9,
             "k": -1,
-            "mean_pp": 2.0
+            "mean_pp": 1.9
           },
           {
-            "ci_high_pp": 9.9,
-            "ci_low_pp": 1.2,
+            "ci_high_pp": 10.1,
+            "ci_low_pp": 1.3,
             "k": 0,
-            "mean_pp": 5.6
+            "mean_pp": 5.7
           },
           {
-            "ci_high_pp": 19.9,
-            "ci_low_pp": 11.3,
+            "ci_high_pp": 19.4,
+            "ci_low_pp": 10.1,
             "k": 1,
-            "mean_pp": 15.4
+            "mean_pp": 15.3
           },
           {
-            "ci_high_pp": 14.9,
-            "ci_low_pp": 7.5,
+            "ci_high_pp": 15.0,
+            "ci_low_pp": 7.1,
             "k": 2,
-            "mean_pp": 11.1
+            "mean_pp": 10.9
           },
           {
-            "ci_high_pp": 9.3,
-            "ci_low_pp": 0.9,
+            "ci_high_pp": 9.1,
+            "ci_low_pp": 1.2,
             "k": 3,
             "mean_pp": 5.6
           },
           {
-            "ci_high_pp": 6.9,
-            "ci_low_pp": -1.2,
+            "ci_high_pp": 6.6,
+            "ci_low_pp": -0.8,
             "k": 4,
-            "mean_pp": 2.8
+            "mean_pp": 2.7
           },
           {
-            "ci_high_pp": 5.8,
-            "ci_low_pp": -2.8,
+            "ci_high_pp": 6.3,
+            "ci_low_pp": -2.4,
             "k": 5,
-            "mean_pp": 1.6
+            "mean_pp": 1.8
           }
         ]
       },
       {
         "group": "us_equity:discount",
-        "n_events": 3030,
+        "n_events": 3047,
         "points": [
           {
-            "ci_high_pp": 1.7,
-            "ci_low_pp": -2.4,
+            "ci_high_pp": 1.6,
+            "ci_low_pp": -2.2,
             "k": -5,
-            "mean_pp": -0.4
-          },
-          {
-            "ci_high_pp": 2.0,
-            "ci_low_pp": -1.4,
-            "k": -4,
-            "mean_pp": 0.1
+            "mean_pp": -0.3
           },
           {
             "ci_high_pp": 1.8,
-            "ci_low_pp": -2.2,
+            "ci_low_pp": -1.8,
+            "k": -4,
+            "mean_pp": 0.0
+          },
+          {
+            "ci_high_pp": 1.7,
+            "ci_low_pp": -2.0,
             "k": -3,
             "mean_pp": -0.1
           },
           {
-            "ci_high_pp": 2.2,
+            "ci_high_pp": 2.1,
             "ci_low_pp": -1.4,
             "k": -2,
-            "mean_pp": 0.4
+            "mean_pp": 0.5
           },
           {
             "ci_high_pp": 2.4,
-            "ci_low_pp": -1.6,
+            "ci_low_pp": -1.4,
             "k": -1,
-            "mean_pp": 0.3
+            "mean_pp": 0.4
           },
           {
-            "ci_high_pp": 3.6,
-            "ci_low_pp": -0.2,
+            "ci_high_pp": 3.5,
+            "ci_low_pp": -0.4,
             "k": 0,
             "mean_pp": 1.7
           },
           {
-            "ci_high_pp": 5.5,
-            "ci_low_pp": 2.3,
+            "ci_high_pp": 5.4,
+            "ci_low_pp": 2.5,
             "k": 1,
             "mean_pp": 3.9
           },
           {
-            "ci_high_pp": 5.1,
-            "ci_low_pp": 2.0,
+            "ci_high_pp": 5.0,
+            "ci_low_pp": 1.8,
             "k": 2,
-            "mean_pp": 3.5
+            "mean_pp": 3.4
           },
           {
-            "ci_high_pp": 3.6,
-            "ci_low_pp": -0.4,
+            "ci_high_pp": 3.4,
+            "ci_low_pp": -0.3,
             "k": 3,
-            "mean_pp": 1.8
+            "mean_pp": 1.6
           },
           {
-            "ci_high_pp": 1.9,
-            "ci_low_pp": -1.8,
+            "ci_high_pp": 1.8,
+            "ci_low_pp": -1.6,
             "k": 4,
             "mean_pp": 0.1
           },
           {
-            "ci_high_pp": 2.4,
-            "ci_low_pp": -1.2,
+            "ci_high_pp": 2.5,
+            "ci_low_pp": -1.3,
             "k": 5,
-            "mean_pp": 0.7
+            "mean_pp": 0.5
           }
         ]
       },
       {
         "group": "us_equity:premium",
-        "n_events": 3748,
+        "n_events": 3798,
         "points": [
           {
             "ci_high_pp": 2.4,
@@ -1012,64 +1012,64 @@
             "mean_pp": 1.1
           },
           {
-            "ci_high_pp": 3.3,
-            "ci_low_pp": -0.4,
+            "ci_high_pp": 3.0,
+            "ci_low_pp": -0.6,
             "k": -4,
-            "mean_pp": 1.5
-          },
-          {
-            "ci_high_pp": 2.9,
-            "ci_low_pp": -0.2,
-            "k": -3,
             "mean_pp": 1.4
           },
           {
             "ci_high_pp": 3.0,
             "ci_low_pp": 0.0,
-            "k": -2,
-            "mean_pp": 1.6
+            "k": -3,
+            "mean_pp": 1.5
           },
           {
-            "ci_high_pp": 2.0,
+            "ci_high_pp": 2.9,
+            "ci_low_pp": -0.1,
+            "k": -2,
+            "mean_pp": 1.4
+          },
+          {
+            "ci_high_pp": 1.9,
             "ci_low_pp": -1.0,
             "k": -1,
             "mean_pp": 0.5
           },
           {
-            "ci_high_pp": 4.2,
+            "ci_high_pp": 4.3,
             "ci_low_pp": 1.2,
             "k": 0,
-            "mean_pp": 2.7
+            "mean_pp": 2.6
           },
           {
             "ci_high_pp": 4.4,
-            "ci_low_pp": 0.9,
+            "ci_low_pp": 1.2,
             "k": 1,
-            "mean_pp": 2.7
+            "mean_pp": 2.8
           },
           {
-            "ci_high_pp": 5.3,
+            "ci_high_pp": 5.4,
             "ci_low_pp": 2.1,
             "k": 2,
             "mean_pp": 3.7
           },
           {
-            "ci_high_pp": 4.0,
-            "ci_low_pp": 1.0,
+            "ci_high_pp": 3.9,
+            "ci_low_pp": 0.8,
             "k": 3,
-            "mean_pp": 2.5
+            "mean_pp": 2.4
           },
           {
-            "ci_high_pp": 0.1,
+            "ci_high_pp": -0.0,
             "ci_low_pp": -2.7,
             "k": 4,
             "mean_pp": -1.4
           },
           {
-            "ci_high_pp": 2.5,
-            "ci_low_pp": -0.7,
+            "ci_high_pp": 2.3,
+            "ci_low_pp": -0.9,
             "k": 5,
-            "mean_pp": 0.8
+            "mean_pp": 0.6
           }
         ]
       },
@@ -1078,142 +1078,142 @@
         "n_events": 169,
         "points": [
           {
-            "ci_high_pp": 9.8,
-            "ci_low_pp": -6.8,
+            "ci_high_pp": 9.6,
+            "ci_low_pp": -5.9,
             "k": -5,
-            "mean_pp": 1.9
+            "mean_pp": 2.1
           },
           {
-            "ci_high_pp": 19.3,
-            "ci_low_pp": 1.4,
+            "ci_high_pp": 20.2,
+            "ci_low_pp": 2.5,
             "k": -4,
-            "mean_pp": 10.2
+            "mean_pp": 10.4
           },
           {
-            "ci_high_pp": 16.4,
-            "ci_low_pp": 0.0,
+            "ci_high_pp": 17.7,
+            "ci_low_pp": 0.1,
             "k": -3,
-            "mean_pp": 8.4
+            "mean_pp": 8.6
           },
           {
-            "ci_high_pp": 16.5,
-            "ci_low_pp": 3.6,
+            "ci_high_pp": 16.1,
+            "ci_low_pp": 3.9,
             "k": -2,
-            "mean_pp": 9.6
+            "mean_pp": 9.8
           },
           {
-            "ci_high_pp": 16.3,
-            "ci_low_pp": 1.8,
-            "k": -1,
-            "mean_pp": 9.0
-          },
-          {
-            "ci_high_pp": 21.9,
-            "ci_low_pp": 4.6,
-            "k": 0,
-            "mean_pp": 13.2
-          },
-          {
-            "ci_high_pp": 31.6,
-            "ci_low_pp": 15.0,
-            "k": 1,
-            "mean_pp": 23.8
-          },
-          {
-            "ci_high_pp": 17.8,
+            "ci_high_pp": 16.6,
             "ci_low_pp": 2.2,
+            "k": -1,
+            "mean_pp": 9.2
+          },
+          {
+            "ci_high_pp": 22.3,
+            "ci_low_pp": 4.8,
+            "k": 0,
+            "mean_pp": 13.3
+          },
+          {
+            "ci_high_pp": 32.6,
+            "ci_low_pp": 15.3,
+            "k": 1,
+            "mean_pp": 24.0
+          },
+          {
+            "ci_high_pp": 18.1,
+            "ci_low_pp": 3.0,
             "k": 2,
-            "mean_pp": 10.2
+            "mean_pp": 10.4
           },
           {
-            "ci_high_pp": 9.0,
-            "ci_low_pp": -6.4,
+            "ci_high_pp": 9.6,
+            "ci_low_pp": -5.8,
             "k": 3,
-            "mean_pp": 1.3
+            "mean_pp": 1.5
           },
           {
-            "ci_high_pp": 4.6,
-            "ci_low_pp": -8.9,
+            "ci_high_pp": 5.0,
+            "ci_low_pp": -9.4,
             "k": 4,
-            "mean_pp": -2.2
+            "mean_pp": -2.1
           },
           {
-            "ci_high_pp": 6.8,
-            "ci_low_pp": -7.6,
+            "ci_high_pp": 7.1,
+            "ci_low_pp": -8.4,
             "k": 5,
-            "mean_pp": -1.0
+            "mean_pp": -0.9
           }
         ]
       },
       {
         "group": "us_high_yield_bond:premium",
-        "n_events": 407,
+        "n_events": 410,
         "points": [
           {
-            "ci_high_pp": 10.7,
-            "ci_low_pp": -0.6,
+            "ci_high_pp": 10.3,
+            "ci_low_pp": -0.4,
             "k": -5,
-            "mean_pp": 5.5
+            "mean_pp": 5.6
+          },
+          {
+            "ci_high_pp": 8.9,
+            "ci_low_pp": -0.7,
+            "k": -4,
+            "mean_pp": 4.2
           },
           {
             "ci_high_pp": 8.4,
-            "ci_low_pp": -1.1,
-            "k": -4,
-            "mean_pp": 3.9
-          },
-          {
-            "ci_high_pp": 8.0,
-            "ci_low_pp": -2.7,
+            "ci_low_pp": -1.8,
             "k": -3,
-            "mean_pp": 2.5
+            "mean_pp": 2.9
           },
           {
-            "ci_high_pp": 7.0,
-            "ci_low_pp": -4.6,
+            "ci_high_pp": 6.9,
+            "ci_low_pp": -3.2,
             "k": -2,
-            "mean_pp": 1.5
+            "mean_pp": 1.9
           },
           {
-            "ci_high_pp": 9.2,
-            "ci_low_pp": -0.0,
+            "ci_high_pp": 9.0,
+            "ci_low_pp": 0.1,
             "k": -1,
-            "mean_pp": 4.5
+            "mean_pp": 4.6
           },
           {
-            "ci_high_pp": 12.3,
-            "ci_low_pp": 1.6,
+            "ci_high_pp": 12.6,
+            "ci_low_pp": 2.1,
             "k": 0,
-            "mean_pp": 7.0
+            "mean_pp": 7.3
           },
           {
-            "ci_high_pp": 28.4,
-            "ci_low_pp": 18.8,
+            "ci_high_pp": 28.5,
+            "ci_low_pp": 17.1,
             "k": 1,
             "mean_pp": 23.4
           },
           {
-            "ci_high_pp": 18.1,
-            "ci_low_pp": 8.3,
+            "ci_high_pp": 18.5,
+            "ci_low_pp": 7.9,
             "k": 2,
-            "mean_pp": 13.1
+            "mean_pp": 12.9
           },
           {
-            "ci_high_pp": 10.1,
-            "ci_low_pp": -0.1,
+            "ci_high_pp": 10.0,
+            "ci_low_pp": 0.1,
             "k": 3,
-            "mean_pp": 5.2
+            "mean_pp": 5.3
           },
           {
-            "ci_high_pp": 8.3,
+            "ci_high_pp": 8.7,
             "ci_low_pp": -0.6,
             "k": 4,
-            "mean_pp": 4.0
+            "mean_pp": 4.1
           },
           {
-            "ci_high_pp": 6.2,
-            "ci_low_pp": -4.4,
+            "ci_high_pp": 7.0,
+            "ci_low_pp": -4.0,
             "k": 5,
-            "mean_pp": 1.1
+            "mean_pp": 1.4
           }
         ]
       },
@@ -1222,70 +1222,70 @@
         "n_events": 18,
         "points": [
           {
-            "ci_high_pp": 29.7,
-            "ci_low_pp": -11.0,
+            "ci_high_pp": 28.1,
+            "ci_low_pp": -12.5,
             "k": -5,
-            "mean_pp": 8.2
+            "mean_pp": 8.1
           },
           {
-            "ci_high_pp": 44.3,
-            "ci_low_pp": 5.1,
+            "ci_high_pp": 44.6,
+            "ci_low_pp": 4.5,
             "k": -4,
-            "mean_pp": 24.9
+            "mean_pp": 24.8
           },
           {
-            "ci_high_pp": 23.7,
-            "ci_low_pp": -16.1,
+            "ci_high_pp": 24.1,
+            "ci_low_pp": -16.3,
             "k": -3,
-            "mean_pp": 2.7
+            "mean_pp": 2.6
           },
           {
-            "ci_high_pp": 20.2,
-            "ci_low_pp": -24.1,
+            "ci_high_pp": 17.1,
+            "ci_low_pp": -20.1,
             "k": -2,
-            "mean_pp": -2.9
+            "mean_pp": -3.0
           },
           {
-            "ci_high_pp": 18.6,
-            "ci_low_pp": -24.7,
+            "ci_high_pp": 15.4,
+            "ci_low_pp": -25.0,
             "k": -1,
-            "mean_pp": -2.9
+            "mean_pp": -3.0
           },
           {
-            "ci_high_pp": 46.3,
-            "ci_low_pp": -6.3,
+            "ci_high_pp": 42.2,
+            "ci_low_pp": -5.6,
             "k": 0,
-            "mean_pp": 19.3
+            "mean_pp": 19.2
           },
           {
-            "ci_high_pp": 50.9,
-            "ci_low_pp": -1.8,
+            "ci_high_pp": 44.6,
+            "ci_low_pp": -1.4,
             "k": 1,
-            "mean_pp": 24.9
+            "mean_pp": 24.8
           },
           {
-            "ci_high_pp": 51.2,
-            "ci_low_pp": 9.1,
+            "ci_high_pp": 49.6,
+            "ci_low_pp": 10.4,
             "k": 2,
-            "mean_pp": 30.5
+            "mean_pp": 30.4
           },
           {
-            "ci_high_pp": 40.0,
-            "ci_low_pp": -8.5,
+            "ci_high_pp": 37.4,
+            "ci_low_pp": -7.1,
             "k": 3,
-            "mean_pp": 13.8
+            "mean_pp": 13.7
           },
           {
-            "ci_high_pp": 22.4,
+            "ci_high_pp": 22.7,
             "ci_low_pp": -14.2,
             "k": 4,
-            "mean_pp": 2.7
+            "mean_pp": 2.6
           },
           {
-            "ci_high_pp": 18.4,
-            "ci_low_pp": -21.0,
+            "ci_high_pp": 19.4,
+            "ci_low_pp": -19.1,
             "k": 5,
-            "mean_pp": -2.9
+            "mean_pp": -3.0
           }
         ]
       },
@@ -1294,68 +1294,68 @@
         "n_events": 170,
         "points": [
           {
-            "ci_high_pp": 1.0,
-            "ci_low_pp": -14.2,
+            "ci_high_pp": 0.9,
+            "ci_low_pp": -14.5,
             "k": -5,
             "mean_pp": -7.0
           },
           {
             "ci_high_pp": 15.1,
-            "ci_low_pp": -2.3,
+            "ci_low_pp": -2.5,
             "k": -4,
             "mean_pp": 6.0
           },
           {
             "ci_high_pp": 9.1,
-            "ci_low_pp": -5.7,
+            "ci_low_pp": -5.1,
             "k": -3,
             "mean_pp": 1.9
           },
           {
-            "ci_high_pp": 8.5,
+            "ci_high_pp": 8.4,
             "ci_low_pp": -7.4,
             "k": -2,
             "mean_pp": 0.4
           },
           {
-            "ci_high_pp": 7.0,
-            "ci_low_pp": -8.6,
+            "ci_high_pp": 6.3,
+            "ci_low_pp": -9.3,
             "k": -1,
-            "mean_pp": -0.8
+            "mean_pp": -0.7
           },
           {
-            "ci_high_pp": 11.0,
-            "ci_low_pp": -6.5,
+            "ci_high_pp": 12.0,
+            "ci_low_pp": -7.3,
             "k": 0,
             "mean_pp": 2.2
           },
           {
-            "ci_high_pp": 10.8,
-            "ci_low_pp": -5.0,
+            "ci_high_pp": 10.5,
+            "ci_low_pp": -4.8,
             "k": 1,
             "mean_pp": 2.8
           },
           {
-            "ci_high_pp": 17.7,
-            "ci_low_pp": 0.4,
+            "ci_high_pp": 18.3,
+            "ci_low_pp": -0.0,
             "k": 2,
-            "mean_pp": 9.2
+            "mean_pp": 9.3
           },
           {
-            "ci_high_pp": 17.9,
-            "ci_low_pp": 0.4,
+            "ci_high_pp": 17.5,
+            "ci_low_pp": 0.8,
             "k": 3,
-            "mean_pp": 9.2
+            "mean_pp": 9.3
           },
           {
             "ci_high_pp": 6.7,
-            "ci_low_pp": -6.9,
+            "ci_low_pp": -7.1,
             "k": 4,
             "mean_pp": -0.2
           },
           {
-            "ci_high_pp": 12.2,
-            "ci_low_pp": -3.9,
+            "ci_high_pp": 12.1,
+            "ci_low_pp": -3.3,
             "k": 5,
             "mean_pp": 4.5
           }
@@ -1363,19 +1363,19 @@
       },
       {
         "group": "us_large_cap_equity:discount",
-        "n_events": 2426,
+        "n_events": 2441,
         "points": [
           {
             "ci_high_pp": 2.0,
-            "ci_low_pp": -2.0,
+            "ci_low_pp": -1.9,
             "k": -5,
-            "mean_pp": -0.1
+            "mean_pp": 0.0
           },
           {
-            "ci_high_pp": 1.9,
-            "ci_low_pp": -1.9,
+            "ci_high_pp": 1.7,
+            "ci_low_pp": -2.2,
             "k": -4,
-            "mean_pp": -0.1
+            "mean_pp": -0.3
           },
           {
             "ci_high_pp": 3.1,
@@ -1384,44 +1384,44 @@
             "mean_pp": 1.0
           },
           {
-            "ci_high_pp": 2.8,
-            "ci_low_pp": -1.2,
+            "ci_high_pp": 2.6,
+            "ci_low_pp": -1.4,
             "k": -2,
             "mean_pp": 0.7
           },
           {
-            "ci_high_pp": 2.9,
-            "ci_low_pp": -1.7,
+            "ci_high_pp": 2.8,
+            "ci_low_pp": -1.5,
             "k": -1,
-            "mean_pp": 0.4
+            "mean_pp": 0.5
           },
           {
-            "ci_high_pp": 3.3,
-            "ci_low_pp": -0.5,
+            "ci_high_pp": 3.2,
+            "ci_low_pp": -0.8,
             "k": 0,
             "mean_pp": 1.4
           },
           {
-            "ci_high_pp": 7.1,
-            "ci_low_pp": 3.7,
+            "ci_high_pp": 7.2,
+            "ci_low_pp": 3.8,
             "k": 1,
-            "mean_pp": 5.5
+            "mean_pp": 5.4
           },
           {
-            "ci_high_pp": 6.1,
+            "ci_high_pp": 5.9,
             "ci_low_pp": 2.6,
             "k": 2,
-            "mean_pp": 4.3
+            "mean_pp": 4.2
           },
           {
-            "ci_high_pp": 4.6,
-            "ci_low_pp": 0.3,
+            "ci_high_pp": 4.5,
+            "ci_low_pp": 0.0,
             "k": 3,
-            "mean_pp": 2.5
+            "mean_pp": 2.4
           },
           {
-            "ci_high_pp": 2.1,
-            "ci_low_pp": -1.8,
+            "ci_high_pp": 2.3,
+            "ci_low_pp": -1.6,
             "k": 4,
             "mean_pp": 0.2
           },
@@ -1429,65 +1429,65 @@
             "ci_high_pp": 2.8,
             "ci_low_pp": -1.1,
             "k": 5,
-            "mean_pp": 1.0
+            "mean_pp": 0.8
           }
         ]
       },
       {
         "group": "us_large_cap_equity:premium",
-        "n_events": 3119,
+        "n_events": 3164,
         "points": [
           {
-            "ci_high_pp": 2.7,
+            "ci_high_pp": 2.9,
             "ci_low_pp": -0.3,
             "k": -5,
             "mean_pp": 1.2
           },
           {
-            "ci_high_pp": 2.8,
-            "ci_low_pp": -0.7,
+            "ci_high_pp": 2.5,
+            "ci_low_pp": -1.2,
             "k": -4,
+            "mean_pp": 0.8
+          },
+          {
+            "ci_high_pp": 3.4,
+            "ci_low_pp": 0.4,
+            "k": -3,
+            "mean_pp": 1.9
+          },
+          {
+            "ci_high_pp": 2.4,
+            "ci_low_pp": -0.6,
+            "k": -2,
             "mean_pp": 1.0
           },
           {
-            "ci_high_pp": 3.3,
-            "ci_low_pp": 0.1,
-            "k": -3,
-            "mean_pp": 1.8
-          },
-          {
-            "ci_high_pp": 2.6,
-            "ci_low_pp": -0.3,
-            "k": -2,
-            "mean_pp": 1.1
-          },
-          {
-            "ci_high_pp": 1.5,
-            "ci_low_pp": -1.4,
+            "ci_high_pp": 1.4,
+            "ci_low_pp": -1.5,
             "k": -1,
-            "mean_pp": 0.0
+            "mean_pp": 0.1
           },
           {
-            "ci_high_pp": 3.7,
-            "ci_low_pp": 0.1,
+            "ci_high_pp": 3.6,
+            "ci_low_pp": 0.2,
             "k": 0,
             "mean_pp": 1.9
           },
           {
-            "ci_high_pp": 4.8,
+            "ci_high_pp": 4.9,
             "ci_low_pp": 1.3,
             "k": 1,
             "mean_pp": 3.1
           },
           {
-            "ci_high_pp": 4.7,
+            "ci_high_pp": 4.8,
             "ci_low_pp": 1.5,
             "k": 2,
             "mean_pp": 3.1
           },
           {
-            "ci_high_pp": 4.3,
-            "ci_low_pp": 0.9,
+            "ci_high_pp": 4.2,
+            "ci_low_pp": 0.6,
             "k": 3,
             "mean_pp": 2.5
           },
@@ -1498,154 +1498,154 @@
             "mean_pp": -1.2
           },
           {
-            "ci_high_pp": 2.9,
-            "ci_low_pp": -0.8,
+            "ci_high_pp": 2.7,
+            "ci_low_pp": -1.1,
             "k": 5,
-            "mean_pp": 0.9
+            "mean_pp": 0.8
           }
         ]
       },
       {
         "group": "us_small_mid_equity:discount",
-        "n_events": 604,
+        "n_events": 606,
         "points": [
           {
-            "ci_high_pp": 2.6,
-            "ci_low_pp": -4.4,
+            "ci_high_pp": 2.5,
+            "ci_low_pp": -4.5,
             "k": -5,
-            "mean_pp": -0.9
+            "mean_pp": -0.8
           },
           {
-            "ci_high_pp": 6.6,
-            "ci_low_pp": -2.4,
+            "ci_high_pp": 6.5,
+            "ci_low_pp": -2.7,
             "k": -4,
-            "mean_pp": 1.9
+            "mean_pp": 1.8
           },
           {
-            "ci_high_pp": 0.2,
-            "ci_low_pp": -8.1,
+            "ci_high_pp": -0.0,
+            "ci_low_pp": -7.4,
             "k": -3,
-            "mean_pp": -4.0
+            "mean_pp": -3.7
+          },
+          {
+            "ci_high_pp": 4.0,
+            "ci_low_pp": -3.4,
+            "k": -2,
+            "mean_pp": 0.3
+          },
+          {
+            "ci_high_pp": 4.6,
+            "ci_low_pp": -3.2,
+            "k": -1,
+            "mean_pp": 0.5
+          },
+          {
+            "ci_high_pp": 8.3,
+            "ci_low_pp": -1.0,
+            "k": 0,
+            "mean_pp": 3.7
+          },
+          {
+            "ci_high_pp": 2.0,
+            "ci_low_pp": -5.0,
+            "k": 1,
+            "mean_pp": -1.6
+          },
+          {
+            "ci_high_pp": 4.4,
+            "ci_low_pp": -2.8,
+            "k": 2,
+            "mean_pp": 0.9
+          },
+          {
+            "ci_high_pp": 3.4,
+            "ci_low_pp": -4.5,
+            "k": 3,
+            "mean_pp": -0.5
+          },
+          {
+            "ci_high_pp": 4.1,
+            "ci_low_pp": -3.2,
+            "k": 4,
+            "mean_pp": 0.5
           },
           {
             "ci_high_pp": 3.7,
-            "ci_low_pp": -3.7,
-            "k": -2,
-            "mean_pp": 0.1
-          },
-          {
-            "ci_high_pp": 4.2,
-            "ci_low_pp": -3.3,
-            "k": -1,
-            "mean_pp": 0.4
-          },
-          {
-            "ci_high_pp": 8.1,
-            "ci_low_pp": -1.4,
-            "k": 0,
-            "mean_pp": 3.5
-          },
-          {
-            "ci_high_pp": 1.6,
-            "ci_low_pp": -5.4,
-            "k": 1,
-            "mean_pp": -1.7
-          },
-          {
-            "ci_high_pp": 5.0,
-            "ci_low_pp": -2.5,
-            "k": 2,
-            "mean_pp": 0.8
-          },
-          {
-            "ci_high_pp": 3.5,
-            "ci_low_pp": -4.7,
-            "k": 3,
-            "mean_pp": -0.4
-          },
-          {
-            "ci_high_pp": 4.1,
-            "ci_low_pp": -3.1,
-            "k": 4,
-            "mean_pp": 0.4
-          },
-          {
-            "ci_high_pp": 4.1,
-            "ci_low_pp": -3.3,
+            "ci_low_pp": -3.6,
             "k": 5,
-            "mean_pp": 0.1
+            "mean_pp": 0.2
           }
         ]
       },
       {
         "group": "us_small_mid_equity:premium",
-        "n_events": 629,
+        "n_events": 634,
         "points": [
           {
-            "ci_high_pp": 3.8,
-            "ci_low_pp": -4.0,
+            "ci_high_pp": 3.6,
+            "ci_low_pp": -4.7,
             "k": -5,
-            "mean_pp": -0.3
+            "mean_pp": -0.5
           },
           {
             "ci_high_pp": 6.9,
-            "ci_low_pp": -0.2,
+            "ci_low_pp": -0.7,
             "k": -4,
             "mean_pp": 3.3
           },
           {
-            "ci_high_pp": 3.0,
-            "ci_low_pp": -5.1,
+            "ci_high_pp": 2.9,
+            "ci_low_pp": -5.2,
             "k": -3,
             "mean_pp": -1.3
           },
           {
-            "ci_high_pp": 6.2,
-            "ci_low_pp": -0.6,
+            "ci_high_pp": 5.7,
+            "ci_low_pp": -0.4,
             "k": -2,
-            "mean_pp": 3.3
+            "mean_pp": 3.0
           },
           {
-            "ci_high_pp": 6.9,
-            "ci_low_pp": -2.0,
+            "ci_high_pp": 6.3,
+            "ci_low_pp": -2.2,
             "k": -1,
-            "mean_pp": 2.2
+            "mean_pp": 2.1
           },
           {
-            "ci_high_pp": 9.7,
+            "ci_high_pp": 9.6,
             "ci_low_pp": 1.6,
             "k": 0,
-            "mean_pp": 5.6
+            "mean_pp": 5.5
           },
           {
-            "ci_high_pp": 3.9,
-            "ci_low_pp": -3.8,
+            "ci_high_pp": 4.1,
+            "ci_low_pp": -3.4,
             "k": 1,
-            "mean_pp": 0.1
+            "mean_pp": 0.3
           },
           {
-            "ci_high_pp": 10.0,
-            "ci_low_pp": 1.8,
+            "ci_high_pp": 10.3,
+            "ci_low_pp": 2.0,
             "k": 2,
-            "mean_pp": 6.1
+            "mean_pp": 6.0
           },
           {
-            "ci_high_pp": 5.5,
-            "ci_low_pp": -2.9,
+            "ci_high_pp": 5.7,
+            "ci_low_pp": -2.8,
             "k": 3,
             "mean_pp": 1.5
           },
           {
             "ci_high_pp": 0.8,
-            "ci_low_pp": -6.2,
+            "ci_low_pp": -5.9,
             "k": 4,
             "mean_pp": -2.7
           },
           {
-            "ci_high_pp": 2.4,
-            "ci_low_pp": -4.5,
+            "ci_high_pp": 1.9,
+            "ci_low_pp": -4.7,
             "k": 5,
-            "mean_pp": -0.9
+            "mean_pp": -1.0
           }
         ]
       },
@@ -1726,79 +1726,79 @@
         "n_events": 56,
         "points": [
           {
-            "ci_high_pp": 4.4,
-            "ci_low_pp": -21.8,
+            "ci_high_pp": 4.2,
+            "ci_low_pp": -20.9,
             "k": -5,
-            "mean_pp": -9.5
+            "mean_pp": -9.7
           },
           {
-            "ci_high_pp": 10.8,
-            "ci_low_pp": -11.1,
+            "ci_high_pp": 9.8,
+            "ci_low_pp": -11.2,
             "k": -4,
-            "mean_pp": -0.6
+            "mean_pp": -0.8
           },
           {
-            "ci_high_pp": 12.1,
-            "ci_low_pp": -12.9,
-            "k": -3,
-            "mean_pp": -0.6
-          },
-          {
-            "ci_high_pp": 15.4,
-            "ci_low_pp": -6.9,
-            "k": -2,
-            "mean_pp": 4.8
-          },
-          {
-            "ci_high_pp": 11.8,
-            "ci_low_pp": -15.1,
-            "k": -1,
-            "mean_pp": -2.4
-          },
-          {
-            "ci_high_pp": 23.6,
-            "ci_low_pp": -0.4,
-            "k": 0,
-            "mean_pp": 11.9
-          },
-          {
-            "ci_high_pp": 14.9,
-            "ci_low_pp": -12.3,
-            "k": 1,
-            "mean_pp": 1.2
-          },
-          {
-            "ci_high_pp": 23.5,
-            "ci_low_pp": -5.7,
-            "k": 2,
-            "mean_pp": 8.4
-          },
-          {
-            "ci_high_pp": 15.0,
-            "ci_low_pp": -10.5,
-            "k": 3,
-            "mean_pp": 3.0
-          },
-          {
-            "ci_high_pp": 24.3,
-            "ci_low_pp": -6.3,
-            "k": 4,
-            "mean_pp": 8.4
-          },
-          {
-            "ci_high_pp": 20.1,
+            "ci_high_pp": 13.3,
             "ci_low_pp": -14.6,
+            "k": -3,
+            "mean_pp": -0.8
+          },
+          {
+            "ci_high_pp": 14.5,
+            "ci_low_pp": -7.4,
+            "k": -2,
+            "mean_pp": 4.6
+          },
+          {
+            "ci_high_pp": 11.2,
+            "ci_low_pp": -15.6,
+            "k": -1,
+            "mean_pp": -2.5
+          },
+          {
+            "ci_high_pp": 24.8,
+            "ci_low_pp": -1.6,
+            "k": 0,
+            "mean_pp": 11.7
+          },
+          {
+            "ci_high_pp": 17.1,
+            "ci_low_pp": -11.6,
+            "k": 1,
+            "mean_pp": 1.0
+          },
+          {
+            "ci_high_pp": 23.8,
+            "ci_low_pp": -6.8,
+            "k": 2,
+            "mean_pp": 8.2
+          },
+          {
+            "ci_high_pp": 15.8,
+            "ci_low_pp": -9.2,
+            "k": 3,
+            "mean_pp": 2.8
+          },
+          {
+            "ci_high_pp": 25.7,
+            "ci_low_pp": -8.7,
+            "k": 4,
+            "mean_pp": 8.2
+          },
+          {
+            "ci_high_pp": 21.5,
+            "ci_low_pp": -13.9,
             "k": 5,
-            "mean_pp": 3.0
+            "mean_pp": 2.8
           }
         ]
       }
     ],
     "uplift": {
-      "ci_high_pp": 6.9,
-      "ci_low_pp": 2.1,
-      "estimate_pp": 4.6,
-      "n_events": 633,
+      "ci_high_pp": 6.8,
+      "ci_low_pp": 1.9,
+      "estimate_pp": 4.4,
+      "n_events": 636,
       "post_window": "k=+1..+5",
       "pre_window": "k=-4..0"
     }
@@ -1807,38 +1807,38 @@
     {
       "fund": "FEZ",
       "n_oos": 353,
-      "oos_r2_zero_mean": 0.133,
-      "sample_end": "2026-11-19",
-      "sample_start": "2025-06-10",
-      "std_premium_fv_bps": 30.13,
-      "std_premium_nav_bps": 48.4
+      "oos_r2_zero_mean": 0.143,
+      "sample_end": "2026-12-01",
+      "sample_start": "2025-06-17",
+      "std_premium_fv_bps": 30.19,
+      "std_premium_nav_bps": 49.95
     },
     {
       "fund": "GII",
       "n_oos": 353,
-      "oos_r2_zero_mean": -0.017,
-      "sample_end": "2026-11-19",
-      "sample_start": "2025-06-10",
-      "std_premium_fv_bps": 16.37,
-      "std_premium_nav_bps": 20.89
+      "oos_r2_zero_mean": -0.01,
+      "sample_end": "2026-12-01",
+      "sample_start": "2025-06-17",
+      "std_premium_fv_bps": 16.6,
+      "std_premium_nav_bps": 21.06
     },
     {
       "fund": "GNR",
       "n_oos": 353,
-      "oos_r2_zero_mean": -0.006,
-      "sample_end": "2026-11-19",
-      "sample_start": "2025-06-10",
-      "std_premium_fv_bps": 25.2,
-      "std_premium_nav_bps": 23.08
+      "oos_r2_zero_mean": -0.01,
+      "sample_end": "2026-12-01",
+      "sample_start": "2025-06-17",
+      "std_premium_fv_bps": 25.72,
+      "std_premium_nav_bps": 23.48
     },
     {
       "fund": "SPDW",
       "n_oos": 354,
-      "oos_r2_zero_mean": 0.178,
-      "sample_end": "2026-11-19",
-      "sample_start": "2025-06-09",
-      "std_premium_fv_bps": 30.45,
-      "std_premium_nav_bps": 51.85
+      "oos_r2_zero_mean": 0.187,
+      "sample_end": "2026-12-01",
+      "sample_start": "2025-06-16",
+      "std_premium_fv_bps": 30.59,
+      "std_premium_nav_bps": 53.04
     }
   ],
   "meta": {
@@ -1886,8 +1886,8 @@
       "Results are consistent with AP arbitrage; they are not causal proof and not a trading signal.",
       "Cost-band inputs for basket cost and ETF half-spread are assumptions, not observations."
     ],
-    "data_through": "2026-11-19",
-    "generated_at_utc": "2026-11-22T17:19:16.096879Z",
+    "data_through": "2026-12-01",
+    "generated_at_utc": "2026-12-03T23:03:47.103350Z",
     "sample_start": "2018-01-02",
     "sources": [
       "Issuer NAV/shares outstanding/holdings (SSGA)",
@@ -11351,8 +11351,8 @@
       "median_abs_premium_bps": 15.5,
       "month": "2026-10",
       "n_fund_sessions": 88,
-      "net_creation_share_after_in_band": 0.2895,
-      "net_creation_share_after_out_of_band_premium": 0.3667,
+      "net_creation_share_after_in_band": 0.3171,
+      "net_creation_share_after_out_of_band_premium": 0.3235,
       "share_out_of_band": 0.5341
     },
     {
@@ -11371,7 +11371,7 @@
       "median_abs_premium_bps": 20.3,
       "month": "2026-10",
       "n_fund_sessions": 22,
-      "net_creation_share_after_in_band": 0.45,
+      "net_creation_share_after_in_band": 0.5,
       "net_creation_share_after_out_of_band_premium": null,
       "share_out_of_band": 0.0
     },
@@ -11391,7 +11391,7 @@
       "median_abs_premium_bps": 16.2,
       "month": "2026-10",
       "n_fund_sessions": 44,
-      "net_creation_share_after_in_band": 0.4412,
+      "net_creation_share_after_in_band": 0.4737,
       "net_creation_share_after_out_of_band_premium": null,
       "share_out_of_band": 0.1364
     },
@@ -11401,7 +11401,7 @@
       "median_abs_premium_bps": 2.2,
       "month": "2026-10",
       "n_fund_sessions": 44,
-      "net_creation_share_after_in_band": 0.7,
+      "net_creation_share_after_in_band": 0.6364,
       "net_creation_share_after_out_of_band_premium": null,
       "share_out_of_band": 0.0
     },
@@ -11411,8 +11411,8 @@
       "median_abs_premium_bps": 1.8,
       "month": "2026-10",
       "n_fund_sessions": 220,
-      "net_creation_share_after_in_band": 0.6296,
-      "net_creation_share_after_out_of_band_premium": 0.6038,
+      "net_creation_share_after_in_band": 0.62,
+      "net_creation_share_after_out_of_band_premium": 0.5893,
       "share_out_of_band": 0.3182
     },
     {
@@ -11421,7 +11421,7 @@
       "median_abs_premium_bps": 3.1,
       "month": "2026-10",
       "n_fund_sessions": 66,
-      "net_creation_share_after_in_band": 0.6226,
+      "net_creation_share_after_in_band": 0.6102,
       "net_creation_share_after_out_of_band_premium": null,
       "share_out_of_band": 0.1061
     },
@@ -11431,7 +11431,97 @@
       "median_abs_premium_bps": 0.4,
       "month": "2026-10",
       "n_fund_sessions": 22,
-      "net_creation_share_after_in_band": 0.55,
+      "net_creation_share_after_in_band": 0.5455,
+      "net_creation_share_after_out_of_band_premium": null,
+      "share_out_of_band": 0.0
+    },
+    {
+      "asset_class": "developed_intl_equity",
+      "basis": "nav_unadjusted",
+      "median_abs_premium_bps": 26.8,
+      "month": "2026-11",
+      "n_fund_sessions": 80,
+      "net_creation_share_after_in_band": null,
+      "net_creation_share_after_out_of_band_premium": 0.35,
+      "share_out_of_band": 0.7125
+    },
+    {
+      "asset_class": "em_equity",
+      "basis": "nav_unadjusted",
+      "median_abs_premium_bps": 41.2,
+      "month": "2026-11",
+      "n_fund_sessions": 20,
+      "net_creation_share_after_in_band": null,
+      "net_creation_share_after_out_of_band_premium": null,
+      "share_out_of_band": 0.65
+    },
+    {
+      "asset_class": "em_local_bond",
+      "basis": "nav_unadjusted",
+      "median_abs_premium_bps": 11.6,
+      "month": "2026-11",
+      "n_fund_sessions": 20,
+      "net_creation_share_after_in_band": null,
+      "net_creation_share_after_out_of_band_premium": null,
+      "share_out_of_band": 0.05
+    },
+    {
+      "asset_class": "intl_government_bond",
+      "basis": "nav_unadjusted",
+      "median_abs_premium_bps": 13.7,
+      "month": "2026-11",
+      "n_fund_sessions": 20,
+      "net_creation_share_after_in_band": null,
+      "net_creation_share_after_out_of_band_premium": null,
+      "share_out_of_band": 0.4
+    },
+    {
+      "asset_class": "us_high_yield_bond",
+      "basis": "nav",
+      "median_abs_premium_bps": 8.3,
+      "month": "2026-11",
+      "n_fund_sessions": 40,
+      "net_creation_share_after_in_band": 0.3214,
+      "net_creation_share_after_out_of_band_premium": null,
+      "share_out_of_band": 0.1
+    },
+    {
+      "asset_class": "us_investment_grade_bond",
+      "basis": "nav",
+      "median_abs_premium_bps": 3.2,
+      "month": "2026-11",
+      "n_fund_sessions": 40,
+      "net_creation_share_after_in_band": 0.5313,
+      "net_creation_share_after_out_of_band_premium": null,
+      "share_out_of_band": 0.0
+    },
+    {
+      "asset_class": "us_large_cap_equity",
+      "basis": "nav",
+      "median_abs_premium_bps": 2.4,
+      "month": "2026-11",
+      "n_fund_sessions": 200,
+      "net_creation_share_after_in_band": 0.4526,
+      "net_creation_share_after_out_of_band_premium": 0.3958,
+      "share_out_of_band": 0.43
+    },
+    {
+      "asset_class": "us_small_mid_equity",
+      "basis": "nav",
+      "median_abs_premium_bps": 2.8,
+      "month": "2026-11",
+      "n_fund_sessions": 60,
+      "net_creation_share_after_in_band": 0.25,
+      "net_creation_share_after_out_of_band_premium": null,
+      "share_out_of_band": 0.1667
+    },
+    {
+      "asset_class": "us_treasury_bills",
+      "basis": "nav",
+      "median_abs_premium_bps": 0.5,
+      "month": "2026-11",
+      "n_fund_sessions": 20,
+      "net_creation_share_after_in_band": null,
       "net_creation_share_after_out_of_band_premium": null,
       "share_out_of_band": 0.0
     },
@@ -11439,8 +11529,8 @@
       "asset_class": "developed_intl_equity",
       "basis": "nav_unadjusted",
       "median_abs_premium_bps": null,
-      "month": "2026-11",
-      "n_fund_sessions": 8,
+      "month": "2026-12",
+      "n_fund_sessions": 4,
       "net_creation_share_after_in_band": null,
       "net_creation_share_after_out_of_band_premium": null,
       "share_out_of_band": null
@@ -11449,8 +11539,8 @@
       "asset_class": "em_equity",
       "basis": "nav_unadjusted",
       "median_abs_premium_bps": null,
-      "month": "2026-11",
-      "n_fund_sessions": 2,
+      "month": "2026-12",
+      "n_fund_sessions": 1,
       "net_creation_share_after_in_band": null,
       "net_creation_share_after_out_of_band_premium": null,
       "share_out_of_band": null
@@ -11459,8 +11549,8 @@
       "asset_class": "em_local_bond",
       "basis": "nav_unadjusted",
       "median_abs_premium_bps": null,
-      "month": "2026-11",
-      "n_fund_sessions": 2,
+      "month": "2026-12",
+      "n_fund_sessions": 1,
       "net_creation_share_after_in_band": null,
       "net_creation_share_after_out_of_band_premium": null,
       "share_out_of_band": null
@@ -11469,8 +11559,8 @@
       "asset_class": "intl_government_bond",
       "basis": "nav_unadjusted",
       "median_abs_premium_bps": null,
-      "month": "2026-11",
-      "n_fund_sessions": 2,
+      "month": "2026-12",
+      "n_fund_sessions": 1,
       "net_creation_share_after_in_band": null,
       "net_creation_share_after_out_of_band_premium": null,
       "share_out_of_band": null
@@ -11479,8 +11569,8 @@
       "asset_class": "us_high_yield_bond",
       "basis": "nav",
       "median_abs_premium_bps": null,
-      "month": "2026-11",
-      "n_fund_sessions": 4,
+      "month": "2026-12",
+      "n_fund_sessions": 2,
       "net_creation_share_after_in_band": null,
       "net_creation_share_after_out_of_band_premium": null,
       "share_out_of_band": null
@@ -11489,8 +11579,8 @@
       "asset_class": "us_investment_grade_bond",
       "basis": "nav",
       "median_abs_premium_bps": null,
-      "month": "2026-11",
-      "n_fund_sessions": 4,
+      "month": "2026-12",
+      "n_fund_sessions": 2,
       "net_creation_share_after_in_band": null,
       "net_creation_share_after_out_of_band_premium": null,
       "share_out_of_band": null
@@ -11498,19 +11588,19 @@
     {
       "asset_class": "us_large_cap_equity",
       "basis": "nav",
-      "median_abs_premium_bps": 2.4,
-      "month": "2026-11",
-      "n_fund_sessions": 20,
+      "median_abs_premium_bps": null,
+      "month": "2026-12",
+      "n_fund_sessions": 10,
       "net_creation_share_after_in_band": null,
       "net_creation_share_after_out_of_band_premium": null,
-      "share_out_of_band": 0.45
+      "share_out_of_band": null
     },
     {
       "asset_class": "us_small_mid_equity",
       "basis": "nav",
       "median_abs_premium_bps": null,
-      "month": "2026-11",
-      "n_fund_sessions": 6,
+      "month": "2026-12",
+      "n_fund_sessions": 3,
       "net_creation_share_after_in_band": null,
       "net_creation_share_after_out_of_band_premium": null,
       "share_out_of_band": null
@@ -11519,8 +11609,8 @@
       "asset_class": "us_treasury_bills",
       "basis": "nav",
       "median_abs_premium_bps": null,
-      "month": "2026-11",
-      "n_fund_sessions": 2,
+      "month": "2026-12",
+      "n_fund_sessions": 1,
       "net_creation_share_after_in_band": null,
       "net_creation_share_after_out_of_band_premium": null,
       "share_out_of_band": null

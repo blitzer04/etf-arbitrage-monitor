@@ -49,7 +49,7 @@ import pandas as pd
 
 from etf_monitor.arbitrage.splits import SplitEvent, split_factors
 from etf_monitor.holdings.symbols import yahoo_symbol
-from etf_monitor.xnys import next_session
+from etf_monitor.xnys import capture_at_or_after_session_close, next_session
 
 CASH_IDENTIFIERS = {"999USDZ92", "924QSGII3"}
 _FUTURES_NAME = re.compile(r"(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\d{2}$")
@@ -161,6 +161,9 @@ def basket_fair_value(
     component_prices: pd.DataFrame,
     nav: pd.DataFrame,
     splits: Sequence[SplitEvent] = (),
+    *,
+    component_started_at: object | None = None,
+    require_component_capture: bool = False,
 ) -> pd.DataFrame:
     """Value every fund's published holdings under both alignments.
 
@@ -170,6 +173,9 @@ def basket_fair_value(
             component vintage.
         nav: Canonical issuer NAV rows.
         splits: Component split events from the same component vintage.
+        component_started_at: Capture timestamp from the component manifest.
+        require_component_capture: Whether to reject valuations if capture
+            time is missing or less than 30 minutes after the session close.
 
     Returns:
         One row per fund and alignment with columns :data:`BASKET_COLUMNS`.
@@ -190,6 +196,11 @@ def basket_fair_value(
             elif reason is not None:
                 record["valuation_method"] = "none"
                 record["status"] = reason
+            elif require_component_capture and not capture_at_or_after_session_close(
+                component_started_at, day.date()
+            ):
+                record["valuation_method"] = "component_close"
+                record["status"] = "components_captured_before_close"
             else:
                 _equity(record, fund, component_prices, splits, day)
             records.append(record)

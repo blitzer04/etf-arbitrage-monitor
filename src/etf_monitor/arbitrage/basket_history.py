@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -19,11 +19,14 @@ from etf_monitor.arbitrage.dividends import (
     dividends_on_share_basis,
     ex_dividend_value,
 )
+from etf_monitor.arbitrage.holdings_deduplication import (
+    deduplicate_identical_as_of_frames,
+)
 from etf_monitor.arbitrage.splits import SplitEvent
 from etf_monitor.holdings.component_prices import ComponentVintage
 from etf_monitor.holdings.store import HoldingsVintage
 from etf_monitor.holdings.symbols import yahoo_symbol
-from etf_monitor.xnys import next_session
+from etf_monitor.xnys import capture_at_or_after_session_close, next_session
 
 
 @dataclass(frozen=True, slots=True)
@@ -80,21 +83,34 @@ def _split_union(
     return tuple(events[key][0] for key in sorted(events))
 
 
-def _validate_unique_as_of(snapshots: Sequence[BasketHistorySnapshot]) -> None:
-    labels: dict[tuple[str, date], Path] = {}
-    for snapshot in snapshots:
-        for ticker, fund in snapshot.holdings.frame.groupby("ticker", sort=True):
-            as_of_values = pd.to_datetime(fund["as_of"]).dropna().unique()
-            for value in as_of_values:
-                label = pd.Timestamp(value).date()
-                key = (str(ticker), label)
-                previous = labels.get(key)
-                if previous is not None:
-                    raise ValueError(
-                        f"Holdings vintages {previous} and {snapshot.holdings.path} "
-                        f"have the same as_of label {label} for {ticker}."
-                    )
-                labels[key] = snapshot.holdings.path
+def _validate_unique_as_of(
+    snapshots: Sequence[BasketHistorySnapshot],
+) -> tuple[list[BasketHistorySnapshot], list[dict[str, str]]]:
+    def pairing_priority(
+        index: int, ticker: str, as_of: date
+    ) -> tuple[bool, object | None]:
+        component = snapshots[index].components
+        started_at = component.manifest.get("started_at")
+        valuation_date = next_session(as_of).date()
+        return (
+            capture_at_or_after_session_close(started_at, valuation_date),
+            started_at,
+        )
+
+    normalized_frames, dropped = deduplicate_identical_as_of_frames(
+        [snapshot.holdings.frame for snapshot in snapshots],
+        [snapshot.holdings.path for snapshot in snapshots],
+        [snapshot.holdings.manifest.get("started_at") for snapshot in snapshots],
+        pairing_priority=pairing_priority,
+    )
+    normalized = [
+        replace(
+            snapshots[index],
+            holdings=replace(snapshots[index].holdings, frame=frame),
+        )
+        for index, frame in normalized_frames
+    ]
+    return normalized, dropped
 
 
 def _finite_float(value: Any) -> float | None:
@@ -161,9 +177,10 @@ def basket_history(
     """
     if not snapshots:
         raise ValueError("At least one snapshot is required.")
-    _validate_unique_as_of(snapshots)
-    all_splits = _split_union(snapshots)
-    dividends = _dividend_union(snapshots)
+    input_snapshots = tuple(snapshots)
+    all_splits = _split_union(input_snapshots)
+    dividends = _dividend_union(input_snapshots)
+    snapshots, duplicate_as_of_dropped = _validate_unique_as_of(input_snapshots)
 
     history_parts: list[pd.DataFrame] = []
     snapshot_by_holdings_path: dict[str, BasketHistorySnapshot] = {}
@@ -173,6 +190,8 @@ def basket_history(
             snapshot.components.frame,
             nav,
             snapshot.components.splits,
+            component_started_at=snapshot.components.manifest.get("started_at"),
+            require_component_capture=True,
         )
         next_session_rows = valued.loc[
             valued["alignment"].eq("next_session").to_numpy()
@@ -286,6 +305,7 @@ def basket_history(
         for status, count in history["status"].value_counts().sort_index().items()
     }
     summary: dict[str, object] = {
+        "duplicate_as_of_dropped": duplicate_as_of_dropped,
         "inputs": {
             "nav_vintage": str(nav_vintage),
             "universe_sha256": universe_sha256,
@@ -294,7 +314,7 @@ def basket_history(
                     "holdings_vintage": str(snapshot.holdings.path),
                     "component_vintage": str(snapshot.components.path),
                 }
-                for snapshot in snapshots
+                for snapshot in input_snapshots
             ],
         },
         "status_counts": status_counts,

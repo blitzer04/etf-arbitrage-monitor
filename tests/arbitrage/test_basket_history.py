@@ -7,6 +7,7 @@ from collections.abc import Callable
 from dataclasses import replace
 from datetime import UTC, date, datetime
 from pathlib import Path
+from typing import cast
 from zoneinfo import ZoneInfo
 
 import pandas as pd
@@ -15,6 +16,7 @@ import pytest
 from etf_monitor import cli
 from etf_monitor.arbitrage.basket_history import (
     BasketHistorySnapshot,
+    _validate_unique_as_of,
     basket_history,
 )
 from etf_monitor.arbitrage.dividends import DividendEvent
@@ -31,6 +33,7 @@ from etf_monitor.issuer_nav.sources import NavSource
 from etf_monitor.issuer_nav.store import load_nav_vintage, write_nav_vintage
 from etf_monitor.providers.ssga_nav import SSGA_NAV_SOURCE
 from etf_monitor.universe import Universe
+from etf_monitor.xnys import capture_at_or_after_session_close, session_close
 from tests.fixtures.ssga_holdings import build_holdings_workbook
 from tests.fixtures.ssga_nav import build_ssga_workbook
 from tests.fixtures.yahoo_chart import build_yahoo_chart_payload
@@ -178,6 +181,20 @@ def _loaded_snapshots(
     ]
 
 
+def _component_capture(
+    snapshot: BasketHistorySnapshot, started_at: str | None
+) -> BasketHistorySnapshot:
+    manifest = dict(snapshot.components.manifest)
+    if started_at is None:
+        manifest.pop("started_at", None)
+    else:
+        manifest["started_at"] = started_at
+    return replace(
+        snapshot,
+        components=replace(snapshot.components, manifest=manifest),
+    )
+
+
 def test_basket_history_cli_writes_hand_calculated_rows(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -228,6 +245,114 @@ def test_basket_history_cli_writes_hand_calculated_rows(
     )
 
     assert cli.main(arguments) == 2
+
+
+def test_basket_history_blocks_component_capture_before_close(
+    tmp_path: Path,
+) -> None:
+    universe, snapshot_paths, nav_path = _history_inputs(tmp_path)
+    snapshots = _loaded_snapshots(universe, snapshot_paths)
+    snapshots[0] = _component_capture(snapshots[0], "2024-07-03T17:29:59+00:00")
+    history, summary = basket_history(
+        snapshots,
+        load_nav_vintage(nav_path, universe).frame,
+        nav_vintage=nav_path,
+        universe_sha256=universe.sha256,
+    )
+    row = history.loc[history["as_of"].eq(pd.Timestamp("2024-07-02"))].iloc[0]
+
+    assert row["status"] == "components_captured_before_close"
+    assert pd.isna(row["basket_value_usd"])
+    assert summary["status_counts"] == {
+        "components_captured_before_close": 1,
+        "ok": 1,
+    }
+
+
+def test_basket_history_accepts_component_capture_after_close(
+    tmp_path: Path,
+) -> None:
+    universe, snapshot_paths, nav_path = _history_inputs(tmp_path)
+    snapshots = _loaded_snapshots(universe, snapshot_paths)
+    snapshots[0] = _component_capture(snapshots[0], "2024-07-03T17:31:00+00:00")
+    history, _ = basket_history(
+        snapshots,
+        load_nav_vintage(nav_path, universe).frame,
+        nav_vintage=nav_path,
+        universe_sha256=universe.sha256,
+    )
+    row = history.loc[history["as_of"].eq(pd.Timestamp("2024-07-02"))].iloc[0]
+
+    assert row["status"] == "ok"
+
+
+def test_basket_history_fails_closed_without_component_started_at(
+    tmp_path: Path,
+) -> None:
+    universe, snapshot_paths, nav_path = _history_inputs(tmp_path)
+    snapshots = _loaded_snapshots(universe, snapshot_paths)
+    snapshots[0] = _component_capture(snapshots[0], None)
+    history, _ = basket_history(
+        snapshots,
+        load_nav_vintage(nav_path, universe).frame,
+        nav_vintage=nav_path,
+        universe_sha256=universe.sha256,
+    )
+    row = history.loc[history["as_of"].eq(pd.Timestamp("2024-07-02"))].iloc[0]
+
+    assert row["status"] == "components_captured_before_close"
+    assert pd.isna(row["basket_value_usd"])
+
+
+def test_capture_guard_uses_xnys_early_close() -> None:
+    early_close = session_close(date(2026, 11, 27))
+
+    assert early_close == pd.Timestamp("2026-11-27T18:00:00Z")
+    assert not capture_at_or_after_session_close(
+        "2026-11-27T18:29:59Z", date(2026, 11, 27)
+    )
+    assert capture_at_or_after_session_close("2026-11-27T18:30:00Z", date(2026, 11, 27))
+
+
+def test_basket_value_cli_blocks_preclose_component_vintage(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    universe, snapshot_paths, nav_path = _history_inputs(tmp_path)
+    holdings_path, component_path = snapshot_paths[0]
+    component = load_component_vintage(component_path)
+    component = replace(
+        component,
+        manifest={
+            **component.manifest,
+            "started_at": "2024-07-03T17:29:59+00:00",
+        },
+    )
+    monkeypatch.setattr(cli, "_universe", lambda _name: universe)
+    monkeypatch.setattr(cli, "load_component_vintage", lambda _path: component)
+    out = tmp_path / "basket-value"
+
+    assert (
+        cli.main(
+            [
+                "basket-value",
+                "--holdings-vintage",
+                str(holdings_path),
+                "--component-vintage",
+                str(component_path),
+                "--nav-vintage",
+                str(nav_path),
+                "--out",
+                str(out),
+            ]
+        )
+        == 0
+    )
+    values = pd.read_csv(out / "basket_value.csv")
+
+    assert (
+        values.loc[values["alignment"].eq("next_session"), "status"].iloc[0]
+        == "components_captured_before_close"
+    )
 
 
 @pytest.mark.parametrize(
@@ -320,28 +445,247 @@ def test_basket_history_marks_unrequested_priced_symbol_uncovered(
     assert summary["intervals_without_dividend_coverage"] == 1
 
 
-def test_basket_history_rejects_duplicate_as_of_with_both_paths(
+def _duplicate_snapshot(
+    original: BasketHistorySnapshot,
+    components: BasketHistorySnapshot,
+    path: Path,
+    started_at: str,
+    *,
+    quantity_delta: float = 0.0,
+    market_value: float | None = None,
+) -> BasketHistorySnapshot:
+    frame = original.holdings.frame.copy()
+    if quantity_delta:
+        quantity = cast(float, frame.loc[0, "quantity"]) + quantity_delta
+        frame.loc[0, "quantity"] = quantity
+        frame.loc[0, "quantity_exact"] = str(quantity)
+    if market_value is not None:
+        frame.loc[0, "market_value"] = market_value
+    holdings = replace(
+        components.holdings,
+        path=path,
+        manifest={**components.holdings.manifest, "started_at": started_at},
+        frame=frame,
+    )
+    return BasketHistorySnapshot(holdings, components.components)
+
+
+def test_basket_history_drops_identical_duplicate_as_of_and_records_it(
     tmp_path: Path,
 ) -> None:
     universe, snapshot_paths, nav_path = _history_inputs(tmp_path)
     snapshots = _loaded_snapshots(universe, snapshot_paths)
     duplicate_path = tmp_path / "duplicate-holdings"
-    duplicate_holdings = replace(
-        snapshots[1].holdings,
-        path=duplicate_path,
-        frame=snapshots[0].holdings.frame,
+    duplicate = _duplicate_snapshot(
+        snapshots[0],
+        snapshots[1],
+        duplicate_path,
+        "2024-07-08T01:00:00+00:00",
     )
-    duplicate = BasketHistorySnapshot(duplicate_holdings, snapshots[1].components)
+
+    history, summary = basket_history(
+        [snapshots[0], duplicate],
+        load_nav_vintage(nav_path, universe).frame,
+        nav_vintage=nav_path,
+        universe_sha256=universe.sha256,
+    )
+
+    assert len(history) == 1
+    assert summary["status_counts"] == {"ok": 1}
+    assert summary["duplicate_as_of_dropped"] == [
+        {
+            "ticker": "SPY",
+            "as_of": "2024-07-02",
+            "kept_vintage": snapshots[0].holdings.path.name,
+            "dropped_vintage": duplicate_path.name,
+        }
+    ]
+
+
+def test_basket_history_rejects_duplicate_as_of_with_different_quantity(
+    tmp_path: Path,
+) -> None:
+    universe, snapshot_paths, nav_path = _history_inputs(tmp_path)
+    snapshots = _loaded_snapshots(universe, snapshot_paths)
+    duplicate = _duplicate_snapshot(
+        snapshots[0],
+        snapshots[1],
+        tmp_path / "different-quantity",
+        "2024-07-08T01:00:00+00:00",
+        quantity_delta=1.0,
+    )
 
     with pytest.raises(ValueError, match="same as_of label") as error:
-        basket_history(
-            [snapshots[0], duplicate],
-            load_nav_vintage(nav_path, universe).frame,
-            nav_vintage=nav_path,
-            universe_sha256=universe.sha256,
-        )
+        _validate_unique_as_of([snapshots[0], duplicate])
     assert str(snapshots[0].holdings.path) in str(error.value)
-    assert str(duplicate_path) in str(error.value)
+    assert str(duplicate.holdings.path) in str(error.value)
+
+
+def test_basket_history_rejects_duplicate_as_of_with_nan_mismatch(
+    tmp_path: Path,
+) -> None:
+    universe, snapshot_paths, _ = _history_inputs(tmp_path)
+    snapshots = _loaded_snapshots(universe, snapshot_paths)
+    duplicate = _duplicate_snapshot(
+        snapshots[0],
+        snapshots[1],
+        tmp_path / "nan-mismatch",
+        "2024-07-08T01:00:00+00:00",
+        market_value=1.0,
+    )
+
+    with pytest.raises(ValueError, match="same as_of label"):
+        _validate_unique_as_of([snapshots[0], duplicate])
+
+
+def test_basket_history_drops_all_later_identical_duplicates(
+    tmp_path: Path,
+) -> None:
+    universe, snapshot_paths, _ = _history_inputs(tmp_path)
+    snapshots = _loaded_snapshots(universe, snapshot_paths)
+    second = _duplicate_snapshot(
+        snapshots[0],
+        snapshots[1],
+        tmp_path / "second",
+        "2024-07-08T01:00:00+00:00",
+    )
+    third = _duplicate_snapshot(
+        snapshots[0],
+        snapshots[1],
+        tmp_path / "third",
+        "2024-07-09T01:00:00+00:00",
+    )
+
+    normalized, dropped = _validate_unique_as_of([snapshots[0], second, third])
+
+    assert sum(len(snapshot.holdings.frame) for snapshot in normalized) == len(
+        snapshots[0].holdings.frame
+    )
+    assert [item["dropped_vintage"] for item in dropped] == ["second", "third"]
+    assert all(
+        item["kept_vintage"] == snapshots[0].holdings.path.name for item in dropped
+    )
+
+
+def test_basket_history_uses_earliest_capture_not_argument_order(
+    tmp_path: Path,
+) -> None:
+    universe, snapshot_paths, _ = _history_inputs(tmp_path)
+    snapshots = _loaded_snapshots(universe, snapshot_paths)
+    later = _duplicate_snapshot(
+        snapshots[0],
+        snapshots[1],
+        tmp_path / "later-capture",
+        "2024-07-09T01:00:00+00:00",
+    )
+    earlier = _duplicate_snapshot(
+        snapshots[0],
+        snapshots[1],
+        tmp_path / "earlier-capture",
+        "2024-07-07T01:00:00+00:00",
+    )
+
+    _, dropped = _validate_unique_as_of([later, earlier])
+
+    assert dropped == [
+        {
+            "ticker": "SPY",
+            "as_of": "2024-07-02",
+            "kept_vintage": earlier.holdings.path.name,
+            "dropped_vintage": later.holdings.path.name,
+        }
+    ]
+
+
+@pytest.mark.parametrize(
+    ("later_component_started_at", "expected_status", "keep_later_pair"),
+    [
+        ("2024-07-03T20:30:00+00:00", "ok", True),
+        (
+            "2024-07-03T17:29:59+00:00",
+            "components_captured_before_close",
+            False,
+        ),
+    ],
+)
+def test_basket_history_prefers_earliest_pairing_that_passes_close_guard(
+    tmp_path: Path,
+    later_component_started_at: str,
+    expected_status: str,
+    keep_later_pair: bool,
+) -> None:
+    universe, snapshot_paths, nav_path = _history_inputs(tmp_path)
+    snapshots = _loaded_snapshots(universe, snapshot_paths)
+    earlier_pair = _component_capture(snapshots[0], "2024-07-03T17:29:59+00:00")
+    later_pair = _duplicate_snapshot(
+        snapshots[0],
+        snapshots[1],
+        tmp_path / "later-pair",
+        "2024-07-09T01:00:00+00:00",
+    )
+    later_pair = _component_capture(later_pair, later_component_started_at)
+
+    history, summary = basket_history(
+        [earlier_pair, later_pair],
+        load_nav_vintage(nav_path, universe).frame,
+        nav_vintage=nav_path,
+        universe_sha256=universe.sha256,
+    )
+    row = history.iloc[0]
+    expected_kept_vintage = (
+        later_pair.holdings.path.name
+        if keep_later_pair
+        else earlier_pair.holdings.path.name
+    )
+
+    assert row["status"] == expected_status
+    assert Path(str(row["holdings_vintage"])).name == expected_kept_vintage
+    dropped = cast(list[dict[str, str]], summary["duplicate_as_of_dropped"])
+    assert dropped[0]["kept_vintage"] == expected_kept_vintage
+
+
+def test_basket_history_preserves_events_from_dropped_duplicate_capture(
+    tmp_path: Path,
+) -> None:
+    universe, snapshot_paths, nav_path = _history_inputs(tmp_path)
+    snapshots = _loaded_snapshots(universe, snapshot_paths)
+    event_component_path = _component_vintage(
+        tmp_path / "components",
+        datetime(2024, 7, 12, 1, tzinfo=UTC),
+        0.5,
+    )
+    duplicate_components = replace(
+        load_component_vintage(event_component_path),
+        splits=(SplitEvent("AAA", date(2024, 7, 8), 2, 1),),
+    )
+    duplicate_pair = BasketHistorySnapshot(snapshots[1].holdings, duplicate_components)
+    duplicate = _duplicate_snapshot(
+        snapshots[0],
+        duplicate_pair,
+        tmp_path / "duplicate-with-events",
+        "2024-07-09T01:00:00+00:00",
+    )
+    current_without_events = BasketHistorySnapshot(
+        snapshots[1].holdings,
+        replace(snapshots[1].components, dividends=(), splits=()),
+    )
+
+    history, summary = basket_history(
+        [snapshots[0], duplicate, current_without_events],
+        load_nav_vintage(nav_path, universe).frame,
+        nav_vintage=nav_path,
+        universe_sha256=universe.sha256,
+    )
+    current = history.loc[history["as_of"].eq(pd.Timestamp("2024-07-05"))].iloc[0]
+
+    assert current["ex_dividend_bps"] == pytest.approx(10_000.0 * 50.0 / (10.1 * 100.0))
+    inputs = cast(dict[str, object], summary["inputs"])
+    input_snapshots = cast(list[dict[str, str]], inputs["snapshots"])
+    dropped = cast(list[dict[str, str]], summary["duplicate_as_of_dropped"])
+    assert dropped[0]["dropped_vintage"] == duplicate.holdings.path.name
+    assert str(duplicate.components.path) in [
+        snapshot["component_vintage"] for snapshot in input_snapshots
+    ]
 
 
 def test_basket_history_rejects_conflicting_dividends_across_vintages(

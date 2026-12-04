@@ -123,6 +123,38 @@ def next_session(session: date | datetime | pd.Timestamp) -> pd.Timestamp:
     return session_offset(session, 1)
 
 
+def session_close(session: date | datetime | pd.Timestamp) -> pd.Timestamp:
+    """Return the scheduled XNYS close for a session as a UTC timestamp."""
+    label = _session_label(session)
+    calendar = _calendar()
+    if not calendar.is_session(label):
+        raise ValueError(f"{label.date()} is not an XNYS session.")
+    return pd.Timestamp(calendar.session_close(label)).tz_convert("UTC")
+
+
+def capture_at_or_after_session_close(
+    captured_at: object | None,
+    session: date | datetime | pd.Timestamp,
+    *,
+    margin: timedelta = timedelta(minutes=30),
+) -> bool:
+    """Require a timezone-aware capture at least ``margin`` after the close.
+
+    Missing, malformed, or timezone-naive capture metadata fails closed.
+    """
+    if not isinstance(captured_at, (str, datetime)):
+        return False
+    try:
+        captured = pd.Timestamp(captured_at)
+    except (TypeError, ValueError):
+        return False
+    if pd.isna(captured) or captured.tzinfo is None:
+        return False
+    if margin < timedelta(0):
+        raise ValueError("margin cannot be negative.")
+    return captured.tz_convert("UTC") >= session_close(session) + margin
+
+
 def resolve_target_session(instant: datetime) -> pd.Timestamp:
     """Resolve the latest session whose scheduled close is no later than instant.
 

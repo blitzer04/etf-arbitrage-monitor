@@ -1,0 +1,4 @@
+BFM0SV9:
+  symbol: NDA-FI.HE
+  exch_code: FH
+  reason: "OpenFIGI FH listing ticker NDA; Yahoo symbol is NDA-FI.HE (NDA.HE returns 404)"
