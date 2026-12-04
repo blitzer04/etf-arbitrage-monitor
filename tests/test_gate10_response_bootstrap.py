@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pandas as pd
@@ -62,16 +63,20 @@ def _response_rows() -> pd.DataFrame:
     )
 
 
+def _write_band_output(path: Path, rows: pd.DataFrame) -> None:
+    path.mkdir()
+    rows.to_parquet(path / "forward_share_response.parquet")
+    (path / "summary.json").write_text(json.dumps({"horizon_sessions": 5}))
+
+
 def test_response_bootstrap_is_seeded_and_includes_default_large_cap_group(
     tmp_path: Path,
 ) -> None:
     arbitrage_dir = tmp_path / "arbitrage"
     core_dir = tmp_path / "core"
-    arbitrage_dir.mkdir()
-    core_dir.mkdir()
     rows = _response_rows()
-    rows.iloc[:6].to_parquet(arbitrage_dir / "forward_share_response.parquet")
-    rows.iloc[6:].to_parquet(core_dir / "forward_share_response.parquet")
+    _write_band_output(arbitrage_dir, rows.iloc[:6])
+    _write_band_output(core_dir, rows.iloc[6:])
 
     first = response_bootstrap_table(arbitrage_dir, core_dir, 20261203)
     second = response_bootstrap_table(arbitrage_dir, core_dir, 20261203)
@@ -88,11 +93,9 @@ def test_bootstrap_cli_writes_csv_and_prints_the_final_table(
     arbitrage_dir = tmp_path / "arbitrage"
     core_dir = tmp_path / "core"
     output = tmp_path / "result" / "gate10.csv"
-    arbitrage_dir.mkdir()
-    core_dir.mkdir()
     rows = _response_rows()
-    rows.iloc[:6].to_parquet(arbitrage_dir / "forward_share_response.parquet")
-    rows.iloc[6:].to_parquet(core_dir / "forward_share_response.parquet")
+    _write_band_output(arbitrage_dir, rows.iloc[:6])
+    _write_band_output(core_dir, rows.iloc[6:])
 
     assert (
         main(
@@ -113,3 +116,28 @@ def test_bootstrap_cli_writes_csv_and_prints_the_final_table(
     saved = pd.read_csv(output)
     assert saved["group"].tolist() == ["us_large_cap_equity"]
     assert "us_large_cap_equity" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    ("arbitrage_window", "core_window"),
+    [(5, 4), (4, 4)],
+)
+def test_response_bootstrap_rejects_mismatched_or_nonfive_windows(
+    tmp_path: Path,
+    arbitrage_window: int,
+    core_window: int,
+) -> None:
+    arbitrage_dir = tmp_path / "arbitrage"
+    core_dir = tmp_path / "core"
+    rows = _response_rows()
+    _write_band_output(arbitrage_dir, rows.iloc[:6])
+    _write_band_output(core_dir, rows.iloc[6:])
+    (arbitrage_dir / "summary.json").write_text(
+        json.dumps({"horizon_sessions": arbitrage_window})
+    )
+    (core_dir / "summary.json").write_text(
+        json.dumps({"horizon_sessions": core_window})
+    )
+
+    with pytest.raises(ValueError, match="response window"):
+        response_bootstrap_table(arbitrage_dir, core_dir, 20261203)

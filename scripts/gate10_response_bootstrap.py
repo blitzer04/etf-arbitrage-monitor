@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 from collections.abc import Sequence
 from pathlib import Path
@@ -61,6 +62,27 @@ def response_bootstrap_table(
     Returns:
         One row per response group with point estimate and percentile CI fields.
     """
+    response_windows = []
+    for directory in (arbitrage_dir, core_dir):
+        summary_path = directory / "summary.json"
+        try:
+            summary = json.loads(summary_path.read_text(encoding="utf-8"))
+            window = summary["horizon_sessions"]
+        except (OSError, json.JSONDecodeError, KeyError, TypeError) as error:
+            raise ValueError(
+                f"{summary_path} must contain horizon_sessions for the response window."
+            ) from error
+        if isinstance(window, bool) or not isinstance(window, int):
+            raise ValueError(
+                f"{summary_path} has an invalid response window {window!r}."
+            )
+        response_windows.append(window)
+    if response_windows != [5, 5]:
+        raise ValueError(
+            "Gate 10 inputs must use the same response window of 5 sessions; "
+            f"received {response_windows}."
+        )
+
     response = pd.concat(
         [
             pd.read_parquet(path / "forward_share_response.parquet")
