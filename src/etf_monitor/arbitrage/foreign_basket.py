@@ -1064,7 +1064,10 @@ def foreign_basket_history(
                     (priced_line_value / tna - priced_file_weight / Decimal(100))
                     * Decimal(10_000)
                 )
-                if alignment == "same_session" and tna is not None and tna > 0
+                if capture_eligible
+                and alignment == "same_session"
+                and tna is not None
+                and tna > 0
                 else None
             )
             if not capture_eligible:

@@ -389,6 +389,7 @@ def test_foreign_basket_capture_guard_requires_post_close_vintage() -> None:
 
     assert set(before_close["status"]) == {"components_captured_before_close"}
     assert before_close["basket_value_usd"].isna().all()
+    assert before_close["priced_vs_file_weight_bps"].isna().all()
     assert set(after_close["status"]) == {"ok"}
     assert set(missing_started_at["status"]) == {"components_captured_before_close"}
 
