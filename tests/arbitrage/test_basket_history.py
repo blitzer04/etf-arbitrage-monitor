@@ -644,6 +644,39 @@ def test_basket_history_prefers_earliest_pairing_that_passes_close_guard(
     assert dropped[0]["kept_vintage"] == expected_kept_vintage
 
 
+def test_basket_history_preserves_events_from_dropped_duplicate_capture(
+    tmp_path: Path,
+) -> None:
+    universe, snapshot_paths, nav_path = _history_inputs(tmp_path)
+    snapshots = _loaded_snapshots(universe, snapshot_paths)
+    duplicate_components = replace(
+        snapshots[1].components,
+        dividends=(DividendEvent("AAA", date(2024, 7, 5), 0.5),),
+        splits=(SplitEvent("AAA", date(2024, 7, 8), 2, 1),),
+    )
+    duplicate_pair = BasketHistorySnapshot(snapshots[1].holdings, duplicate_components)
+    duplicate = _duplicate_snapshot(
+        snapshots[0],
+        duplicate_pair,
+        tmp_path / "duplicate-with-events",
+        "2024-07-09T01:00:00+00:00",
+    )
+    current_without_events = BasketHistorySnapshot(
+        snapshots[1].holdings,
+        replace(snapshots[1].components, dividends=(), splits=()),
+    )
+
+    history, _ = basket_history(
+        [snapshots[0], duplicate, current_without_events],
+        load_nav_vintage(nav_path, universe).frame,
+        nav_vintage=nav_path,
+        universe_sha256=universe.sha256,
+    )
+    current = history.loc[history["as_of"].eq(pd.Timestamp("2024-07-05"))].iloc[0]
+
+    assert current["ex_dividend_bps"] == pytest.approx(10_000.0 * 50.0 / (10.1 * 100.0))
+
+
 def test_basket_history_rejects_conflicting_dividends_across_vintages(
     tmp_path: Path,
 ) -> None:
