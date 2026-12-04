@@ -28,6 +28,7 @@ from etf_monitor.holdings.store import load_holdings_vintage, write_holdings_vin
 from etf_monitor.holdings.vintage import VintageError
 from etf_monitor.issuer_nav.sources import NavSource
 from etf_monitor.providers.ssga_holdings import (
+    _quantity,
     FIXED_INCOME_HEADER,
     HoldingsPayloadError,
     parse_ssga_holdings,
@@ -70,6 +71,15 @@ def test_fixed_income_layout_parses_maturity_and_market_value() -> None:
     assert parsed.holdings[0].maturity == date(2030, 1, 15)
     assert parsed.holdings[1].maturity is None
     assert parsed.holdings[2].market_value == -5.0
+
+
+def test_whole_share_quantity_text_is_canonical_across_numeric_types() -> None:
+    integer_quantity, integer_text = _quantity(100, 1)
+    floating_quantity, floating_text = _quantity(100.0, 1)
+
+    assert integer_quantity == floating_quantity == 100
+    assert integer_text == floating_text
+    assert _quantity(10.125, 1)[1] == "10.125"
 
 
 @pytest.mark.parametrize(

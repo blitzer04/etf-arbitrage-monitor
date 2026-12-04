@@ -138,12 +138,14 @@ def _quantity(value: object, line: int) -> tuple[float, str]:
         )
     if isinstance(value, int):
         return number, str(value)
-    if number.is_integer() and abs(number) > 2**53:
-        raise HoldingsPayloadError(
-            f"Line {line} has a floating Shares Held value above 2**53; "
-            "its integer precision cannot be verified.",
-            "inexact_quantity",
-        )
+    if number.is_integer():
+        if abs(number) > 2**53:
+            raise HoldingsPayloadError(
+                f"Line {line} has a floating Shares Held value above 2**53; "
+                "its integer precision cannot be verified.",
+                "inexact_quantity",
+            )
+        return number, str(int(number))
     return number, repr(number)
 
 
