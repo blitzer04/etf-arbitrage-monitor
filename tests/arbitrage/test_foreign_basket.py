@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from datetime import date
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 import pandas as pd
@@ -11,6 +11,7 @@ import pytest
 
 from etf_monitor.arbitrage.foreign_basket import (
     FOREIGN_BASKET_COLUMNS,
+    _holdings_snapshots,
     build_foreign_identity_context,
     candidate_identity_check,
     foreign_basket_history,
@@ -19,6 +20,7 @@ from etf_monitor.arbitrage.foreign_basket import (
 from etf_monitor.arbitrage.holdings_deduplication import (
     deduplicate_identical_as_of_frames,
 )
+from etf_monitor.holdings.acquire import holdings_rows_from_payload
 from etf_monitor.holdings.foreign_prices import (
     FOREIGN_FX_COLUMNS,
     FOREIGN_PRICE_COLUMNS,
@@ -32,6 +34,19 @@ from etf_monitor.holdings.foreign_symbols import (
     load_foreign_symbol_overrides,
     select_symbol_mapping,
 )
+from tests.fixtures.ssga_holdings import build_holdings_workbook
+
+
+def test_holdings_store_frame_is_accepted_by_foreign_basket() -> None:
+    payload = build_holdings_workbook(
+        "FEZ",
+        (("Test Security", "ABC", "000000001", "1234567", 100.0, "-", 10.125, "GBP"),),
+    )
+    frame = holdings_rows_from_payload(payload, "FEZ", datetime(2024, 7, 4, tzinfo=UTC))
+
+    normalized = _holdings_snapshots([frame])
+
+    assert normalized[0]["quantity_exact"].tolist() == ["10.125"]
 
 
 def _mapping(currency: str, ticker: str, exch_code: str) -> pd.DataFrame:
@@ -376,6 +391,35 @@ def test_foreign_basket_capture_guard_requires_post_close_vintage() -> None:
     assert before_close["basket_value_usd"].isna().all()
     assert set(after_close["status"]) == {"ok"}
     assert set(missing_started_at["status"]) == {"components_captured_before_close"}
+
+
+def test_foreign_capture_guard_uses_listing_exchange_close_on_us_half_day() -> None:
+    holdings = _holdings("2026-11-25", currency="CAD")
+    result = foreign_basket_history(
+        [holdings],
+        _prices(
+            "ABC.TO",
+            "CAD",
+            "CAD",
+            1.0,
+            "America/Toronto",
+            "XTSE",
+            ("2026-11-25", "2026-11-27"),
+        ),
+        _fx("CAD", ("2026-11-25", "2026-11-27"), 0.8),
+        _nav("2026-11-25", "2026-11-27", 98.72, (100, 100)).drop_duplicates(
+            ["ticker", "date"], keep="last"
+        ),
+        _mapping("CAD", "ABC", "CN"),
+        (),
+        load_foreign_exchange_config(),
+        market_started_at="2026-11-27T18:45:00Z",
+        require_market_capture=True,
+    )
+    next_session = result.loc[result["alignment"].eq("next_session")].iloc[0]
+
+    assert next_session["status"] == "components_captured_before_close"
+    assert pd.isna(next_session["basket_value_usd"])
 
 
 @pytest.mark.parametrize(

@@ -15,6 +15,7 @@ issuer's ``Market Value`` instead, and some add an ``ISIN`` column.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from datetime import date
 from typing import cast
@@ -74,6 +75,7 @@ class HoldingRow:
     weight_pct: float
     sector: str | None
     quantity: float | None
+    quantity_exact: str | None
     par_value: float | None
     market_value: float | None
     coupon: float | None
@@ -116,6 +118,35 @@ def _number(value: object, column: str, line: int, *, optional: bool) -> float |
     return number
 
 
+def _quantity(value: object, line: int) -> tuple[float, str]:
+    if isinstance(value, bool) or not isinstance(value, int | float):
+        raise HoldingsPayloadError(
+            f"Line {line} column 'Shares Held' must be a finite number.",
+            "invalid_number",
+        )
+    try:
+        number = float(value)
+    except OverflowError as error:
+        raise HoldingsPayloadError(
+            f"Line {line} column 'Shares Held' must be a finite number.",
+            "invalid_number",
+        ) from error
+    if not math.isfinite(number):
+        raise HoldingsPayloadError(
+            f"Line {line} column 'Shares Held' must be a finite number.",
+            "invalid_number",
+        )
+    if isinstance(value, int):
+        return number, str(value)
+    if number.is_integer() and abs(number) > 2**53:
+        raise HoldingsPayloadError(
+            f"Line {line} has a floating Shares Held value above 2**53; "
+            "its integer precision cannot be verified.",
+            "inexact_quantity",
+        )
+    return number, repr(number)
+
+
 def _currency(value: object, line: int) -> str | None:
     text = _text(value, "Local Currency", line, optional=True)
     if text is not None and (
@@ -156,6 +187,7 @@ def _row(cells: dict[str, object], layout: str, line: int) -> HoldingRow:
     sedol = _text(cells["SEDOL"], "SEDOL", line, optional=True)
     currency = _currency(cells["Local Currency"], line)
     if layout == "equity":
+        quantity, quantity_exact = _quantity(cells["Shares Held"], line)
         return HoldingRow(
             name=name,
             security_ticker=_text(cells["Ticker"], "Ticker", line, optional=True),
@@ -164,7 +196,8 @@ def _row(cells: dict[str, object], layout: str, line: int) -> HoldingRow:
             isin=None,
             weight_pct=weight,
             sector=_text(cells["Sector"], "Sector", line, optional=True),
-            quantity=_number(cells["Shares Held"], "Shares Held", line, optional=False),
+            quantity=quantity,
+            quantity_exact=quantity_exact,
             par_value=None,
             market_value=None,
             coupon=None,
@@ -182,6 +215,7 @@ def _row(cells: dict[str, object], layout: str, line: int) -> HoldingRow:
         weight_pct=weight,
         sector=None,
         quantity=None,
+        quantity_exact=None,
         par_value=_number(cells["Par Value"], "Par Value", line, optional=False),
         market_value=_number(
             cells["Market Value"], "Market Value", line, optional=False

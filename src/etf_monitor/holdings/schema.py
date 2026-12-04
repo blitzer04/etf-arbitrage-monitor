@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from collections.abc import Collection
 from datetime import datetime
+from decimal import Decimal, InvalidOperation
 
 import numpy as np
 import pandas as pd
@@ -35,6 +36,7 @@ _DTYPES: dict[str, object] = {
     "isin": pd.StringDtype(),
     "weight_pct": np.dtype("float64"),
     "quantity": np.dtype("float64"),
+    "quantity_exact": pd.StringDtype(),
     "par_value": np.dtype("float64"),
     "market_value": np.dtype("float64"),
     "coupon": np.dtype("float64"),
@@ -95,6 +97,7 @@ def holdings_frame(
             "isin": strings([line.isin for line in lines]),
             "weight_pct": floats([line.weight_pct for line in lines]),
             "quantity": floats([line.quantity for line in lines]),
+            "quantity_exact": strings([line.quantity_exact for line in lines]),
             "par_value": floats([line.par_value for line in lines]),
             "market_value": floats([line.market_value for line in lines]),
             "coupon": floats([line.coupon for line in lines]),
@@ -167,3 +170,28 @@ def validate_holdings_frame(
         values = frame[column].dropna().to_numpy()
         if not np.isfinite(values).all():
             raise HoldingsValidationError(f"Column '{column}' must be finite.")
+    for quantity, exact in zip(
+        frame["quantity"].array, frame["quantity_exact"].array, strict=True
+    ):
+        quantity_missing, exact_missing = pd.isna(quantity), pd.isna(exact)
+        if quantity_missing != exact_missing:
+            raise HoldingsValidationError(
+                "quantity and quantity_exact must share missingness."
+            )
+        if exact_missing:
+            continue
+        if not isinstance(exact, str):
+            raise HoldingsValidationError("quantity_exact values must be decimal text.")
+        try:
+            exact_value = Decimal(exact)
+            round_trip = float(exact_value)
+        except (InvalidOperation, OverflowError, ValueError) as error:
+            raise HoldingsValidationError(
+                "quantity_exact contains an invalid decimal value."
+            ) from error
+        if not exact_value.is_finite() or not np.isfinite(round_trip):
+            raise HoldingsValidationError("quantity_exact values must be finite.")
+        if round_trip != float(quantity):
+            raise HoldingsValidationError(
+                "quantity_exact must round to the canonical quantity value."
+            )
