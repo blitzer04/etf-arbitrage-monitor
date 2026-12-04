@@ -597,6 +597,53 @@ def test_basket_history_uses_earliest_capture_not_argument_order(
     ]
 
 
+@pytest.mark.parametrize(
+    ("later_component_started_at", "expected_status", "keep_later_pair"),
+    [
+        ("2024-07-03T20:30:00+00:00", "ok", True),
+        (
+            "2024-07-03T17:29:59+00:00",
+            "components_captured_before_close",
+            False,
+        ),
+    ],
+)
+def test_basket_history_prefers_earliest_pairing_that_passes_close_guard(
+    tmp_path: Path,
+    later_component_started_at: str,
+    expected_status: str,
+    keep_later_pair: bool,
+) -> None:
+    universe, snapshot_paths, nav_path = _history_inputs(tmp_path)
+    snapshots = _loaded_snapshots(universe, snapshot_paths)
+    earlier_pair = _component_capture(snapshots[0], "2024-07-03T17:29:59+00:00")
+    later_pair = _duplicate_snapshot(
+        snapshots[0],
+        snapshots[1],
+        tmp_path / "later-pair",
+        "2024-07-09T01:00:00+00:00",
+    )
+    later_pair = _component_capture(later_pair, later_component_started_at)
+
+    history, summary = basket_history(
+        [earlier_pair, later_pair],
+        load_nav_vintage(nav_path, universe).frame,
+        nav_vintage=nav_path,
+        universe_sha256=universe.sha256,
+    )
+    row = history.iloc[0]
+    expected_kept_vintage = (
+        later_pair.holdings.path.name
+        if keep_later_pair
+        else earlier_pair.holdings.path.name
+    )
+
+    assert row["status"] == expected_status
+    assert Path(str(row["holdings_vintage"])).name == expected_kept_vintage
+    dropped = cast(list[dict[str, str]], summary["duplicate_as_of_dropped"])
+    assert dropped[0]["kept_vintage"] == expected_kept_vintage
+
+
 def test_basket_history_rejects_conflicting_dividends_across_vintages(
     tmp_path: Path,
 ) -> None:

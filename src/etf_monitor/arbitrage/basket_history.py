@@ -26,7 +26,7 @@ from etf_monitor.arbitrage.splits import SplitEvent
 from etf_monitor.holdings.component_prices import ComponentVintage
 from etf_monitor.holdings.store import HoldingsVintage
 from etf_monitor.holdings.symbols import yahoo_symbol
-from etf_monitor.xnys import next_session
+from etf_monitor.xnys import capture_at_or_after_session_close, next_session
 
 
 @dataclass(frozen=True, slots=True)
@@ -86,10 +86,22 @@ def _split_union(
 def _validate_unique_as_of(
     snapshots: Sequence[BasketHistorySnapshot],
 ) -> tuple[list[BasketHistorySnapshot], list[dict[str, str]]]:
+    def pairing_priority(
+        index: int, ticker: str, as_of: date
+    ) -> tuple[bool, object | None]:
+        component = snapshots[index].components
+        started_at = component.manifest.get("started_at")
+        valuation_date = next_session(as_of).date()
+        return (
+            capture_at_or_after_session_close(started_at, valuation_date),
+            started_at,
+        )
+
     normalized_frames, dropped = deduplicate_identical_as_of_frames(
         [snapshot.holdings.frame for snapshot in snapshots],
         [snapshot.holdings.path for snapshot in snapshots],
         [snapshot.holdings.manifest.get("started_at") for snapshot in snapshots],
+        pairing_priority=pairing_priority,
     )
     normalized = [
         replace(

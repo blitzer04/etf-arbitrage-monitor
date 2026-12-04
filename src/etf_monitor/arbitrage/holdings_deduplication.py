@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from datetime import date
 from pathlib import Path
 
@@ -16,6 +16,8 @@ def deduplicate_identical_as_of_frames(
     frames: Sequence[pd.DataFrame],
     vintage_paths: Sequence[Path],
     started_at_values: Sequence[object | None],
+    pairing_priority: Callable[[int, str, date], tuple[bool, object | None]]
+    | None = None,
 ) -> tuple[list[tuple[int, pd.DataFrame]], list[dict[str, str]]]:
     """Drop only exact duplicate fund/as-of rows from later captures.
 
@@ -23,6 +25,8 @@ def deduplicate_identical_as_of_frames(
         frames: Canonical holdings frames in caller-provided order.
         vintage_paths: Paths corresponding to each frame.
         started_at_values: Capture timestamps from each vintage manifest.
+        pairing_priority: Optional function returning eligibility and the
+            paired capture timestamp for a repeated fund/as-of candidate.
 
     Returns:
         Non-empty filtered frames tagged with their original input indexes and
@@ -68,6 +72,38 @@ def deduplicate_identical_as_of_frames(
             ]
         else:
             ordered = sorted(matches, key=lambda match: match[0])
+        if pairing_priority is not None:
+            eligible_pairs: list[
+                tuple[pd.Timestamp, pd.Timestamp | None, tuple[int, Path, pd.DataFrame]]
+            ] = []
+            for match in matches:
+                eligible, paired_started_at = pairing_priority(match[0], ticker, label)
+                paired_time = _capture_time(paired_started_at)
+                if eligible and paired_time is not None:
+                    eligible_pairs.append(
+                        (
+                            paired_time,
+                            _capture_time(started_at_values[match[0]]),
+                            match,
+                        )
+                    )
+            if eligible_pairs:
+                if all(
+                    holdings_time is not None for _, holdings_time, _ in eligible_pairs
+                ):
+                    eligible_pairs.sort(
+                        key=lambda item: (
+                            item[0],
+                            item[1] or item[0],
+                            item[2][0],
+                        )
+                    )
+                else:
+                    eligible_pairs.sort(key=lambda item: (item[0], item[2][0]))
+                eligible_indexes = {match[0] for _, _, match in eligible_pairs}
+                ordered = [match for _, _, match in eligible_pairs] + [
+                    match for match in ordered if match[0] not in eligible_indexes
+                ]
 
         kept_index, kept_path, kept_rows = ordered[0]
         comparison_columns = [
