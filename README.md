@@ -15,7 +15,25 @@ from the data and accounting artifacts that look like them.
 | Stack | Python 3.12, pandas, NumPy, PyArrow/Parquet, exchange-calendars, uv, Ruff, mypy, pytest |
 | Tests | 488 automated tests, CI on Ubuntu and Windows |
 
-## Key findings
+## Run the fictional demo locally
+
+From the repository root, with `uv` installed:
+
+```sh
+uv python install 3.12
+uv sync --locked
+uv run streamlit run app/streamlit_app.py --server.headless true --server.address 127.0.0.1 --server.port 8501 -- --bundles-root deploy/bundles
+```
+
+Open the local URL printed by Streamlit and select the bundled run in the
+sidebar. The bundle is labeled **FICTIONAL**: it uses synthetic inputs to
+demonstrate the viewer without fetching market data. It does not reproduce
+the empirical results below.
+
+## Key findings from market data
+
+These results come from the observed issuer and market data summarized in the
+case study and aggregate dashboard, not from the fictional demo bundle.
 
 | Finding | Result |
 |---|---|

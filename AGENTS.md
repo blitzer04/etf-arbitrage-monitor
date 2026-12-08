@@ -2,7 +2,7 @@
 
 ## Project Purpose
 
-This repository is the **U.S. ETF Crowding & Overheating Risk Monitor**, a
+This repository is the **ETF Arbitrage & Creation/Redemption Monitor**, a
 quantitative-finance research project with a local Streamlit viewer. This is a
 public repository. Raw or derived provider data (SSGA, Yahoo, any vintage,
 parquet, xlsx, csv outputs) must not be committed to any branch. The one exception, approved by the owner,
